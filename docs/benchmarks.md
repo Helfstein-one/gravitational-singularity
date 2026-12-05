@@ -1,35 +1,36 @@
 # Empirical Benchmarks & Real-World Telemetry
 
-This document records **measured, empirical benchmarks** captured directly from local hardware and CI runs, superseding any speculative or static estimates.
+This document records **measured, empirical benchmarks** captured directly from local **Apple Silicon M4 (16 GB)** hardware and automated test runs.
 
-## 1. Local Model Inference Speeds (Apple Silicon M-Series, Ollama API)
+## 1. Local Model Inference Speeds (Apple Silicon M4, Ollama API)
 
-Measured via `scripts/benchmark_live_ollama.py` on local machine:
+Measured via `scripts/benchmark_live_ollama.py` on local hardware:
 
-| Model | Role in Singularity | Measured Throughput (tok/s) | TTFT (Time to First Token) | Resident VRAM |
+| Model | Role in Singularity | Measured Throughput (tok/s) | TTFT (Time to First Token) | Resident VRAM / Disk |
 | :--- | :--- | :---: | :---: | :---: |
-| **`deepseek-r1:1.5b`** | Reasoning & Skeptic Micro-audit | **31.16 tok/s** | 54.41 ms | ~1.1 GB |
-| **`qwen2.5-coder:3b`** | Fast Draft & Consensus Tier | **23.96 tok/s** | 123.68 ms | ~1.9 GB |
-| **`qwen2.5-coder:7b`** | Builder & Local Patch Drafter | **9.65 tok/s** | 204.34 ms | 4.43 GB |
-| **`nomic-embed-text`** | Semantic RAG & Merkle Vector Index | **842 ms / doc** | N/A (Embedding) | 0.31 GB |
+| **`deepseek-r1:1.5b`** | Skeptic Audit & Math TIR | **73.38 tok/s** | 127.92 ms | ~0.95 GB |
+| **`smollm2:1.7b`** | ASD-STE100 Prompt Refiner | **44.03 tok/s** | 53.86 ms | 1.8 GB disk |
+| **`qwen2.5-coder:3b`** | Tests, SQL & Code Formatting | **38.63 tok/s** | 97.22 ms | 1.9 GB disk |
+| **`qwen2.5-coder:7b`** | Builder & Local Patch Drafter | **17.69 tok/s** | 210.43 ms | 4.43 GB |
+| **`nomic-embed-text`** | Semantic RAG & Merkle Index | **528.85 ms / doc** | N/A (Embedding) | 0.31 GB |
 
 ---
 
-## 2. In-Memory Token Optimization & AST Compression
+## 2. Live Optimization & Agentic Measurements
 
-Measured via automated 4-tier benchmark harness (`tests/benchmark_skills.py`):
-
-| Optimization Mechanism | Implementation | Measured Reduction | Cloud Cost Impact |
+| Optimization Mechanism | Implementation | Measured Result | Cloud Cost Impact |
 | :--- | :--- | :---: | :---: |
-| **System 0 Deterministic AST** | `ast.NodeTransformer` in RAM (<2ms) | **100% token bypass** | $0.00 (Zero LLM invoked) |
-| **AST Merkle Differential Context** | Skeletons & cryptographic hashes | **>85% to >96%** | Eliminates full-file prefill |
+| **System 0 AST Compression** | `compress_ast` on `adversarial_reflector.py` | **82.2% reduction** (`6,262 -> 1,082 chars`) | Eliminates full-file prefill |
+| **ASD-STE100 Prompt Refiner** | `refine_prompt_ste100` (`smollm2:1.7b`) | **46.0% reduction** (`0.25 -> 1.0` compliance) | Cuts input tokens & retries |
+| **Deterministic TIR Math** | `SafeMathAstEvaluator` + `deepseek-r1:1.5b` | **0% arithmetic hallucination** (`<1 ms` pure AST) | $0.00 |
+| **Local Security Guard** | Regex + `llama-guard3:1b` | Verified `safe` / secret interception | $0.00 |
 | **Terminal Output Slicing** | `scripts/test-slicer` & RTK | **>90%** (<80 tokens retained) | Suppresses build/test logs |
-| **Symbolic Tuple Patches** | JSON schema `(TargetContent, ReplacementContent)` | **>85% output token drop** | Eliminates markdown/conversational fluff |
 
 ---
 
-## 3. Test Suite & Architecture Integrity
+## 3. Test Suite, Protocols & Architecture Integrity
 
-- **Total Automated Unit, Integration & E2E Tests**: **170 tests** passing (`pytest`).
-- **Architecture Reachability**: **84/84 modules reachable**, 0 isolated or orphan modules.
-- **Portability**: 100% functional on pure CPU / Python Standard Library with automatic hardware acceleration when Apple Silicon / Metal is detected.
+- **Total Automated Unit, Integration & E2E Tests**: **186 tests** passing (`pytest -q`).
+- **Architecture Reachability**: **90/90 modules reachable**, 0 isolated modules (`scripts/reachability.py`).
+- **Protocols**: **15 MCP tools** (`src/adapters/inbound/mcp_adapter.py`) + **9 A2A skills** (`src/adapters/inbound/a2a_adapter.py`).
+- **Hardware Limits**: See [`docs/platform_limits.md`](platform_limits.md) for M4 16 GB VRAM cap (8.5 GB) and runtime constraints.

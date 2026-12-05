@@ -11,9 +11,14 @@ class DynamicAgentGovernor(IAgentGovernor):
     DEFAULT_MODEL_WEIGHTS_GB = {
         "smollm2:1.7b": 1.0,
         "deepseek-r1:1.5b": 1.1,
+        "qwen2-math:1.5b": 1.0,
+        "llama-guard3:1b": 1.0,
+        "llama3.2:1b": 1.3,
+        "granite3-dense:2b": 1.6,
         "qwen2.5-coder:3b": 1.9,
         "hermes3:3b": 2.0,
         "qwen2.5-coder:7b": 4.5,
+        "deepseek-r1:7b": 4.7,
         "nomic-embed-text": 0.35,
     }
 

@@ -4,6 +4,7 @@ Reads tool invocation payload from stdin, executes GuardrailInterceptor, outputs
 """
 
 from __future__ import annotations
+import ast
 import json
 import os
 import sys
@@ -30,13 +31,28 @@ def _log_hook_error(stage: str, error_detail: str) -> None:
 WRITE_TOOLS = {"replace_file_content", "write_to_file", "edit_file", "write_file"}
 
 
+def _parse_hook_payload(raw_input: str) -> dict:
+    """Parses JSON payload from stdin, with controlled fallback for single-quoted dict strings."""
+    text = raw_input.strip()
+    if not text:
+        return {}
+    try:
+        data = json.loads(text)
+        return data if isinstance(data, dict) else {}
+    except json.JSONDecodeError:
+        parsed = ast.literal_eval(text)
+        if isinstance(parsed, dict):
+            return parsed
+        raise ValueError("Payload is not a dict")
+
+
 def run_hook() -> None:
     raw_input = ""
     try:
         raw_input = sys.stdin.read()
-        payload = json.loads(raw_input)
+        payload = _parse_hook_payload(raw_input)
     except Exception as e:
-        _log_hook_error("stdin_json_decode", str(e))
+        _log_hook_error("stdin_json_decode", f"{e} | len={len(raw_input)}")
         # Fail-closed: If raw stdin contains any write tool invocations, deny to prevent corrupted writes
         if any(w in raw_input for w in WRITE_TOOLS):
             print(json.dumps({

@@ -5,7 +5,7 @@
   ### Fábrica Local de Tokens & Otimizador Cognitivo Híbrido para Apple Silicon (Mac M4 16GB)
 
   [![Status](https://img.shields.io/badge/Status-Active%20Production-22c55e?style=for-the-badge)](#)
-  [![Tests](https://img.shields.io/badge/Tests-170%20Passed-38bdf8?style=for-the-badge)](#)
+  [![Tests](https://img.shields.io/badge/Tests-186%20Passed-38bdf8?style=for-the-badge)](#)
   [![Architecture](https://img.shields.io/badge/Architecture-Hexagonal%20Zero--Cloud-8b5cf6?style=for-the-badge)](#)
   [![Hardware](https://img.shields.io/badge/Hardware-Apple%20Silicon%20%7C%20CPU%20Stdlib-f59e0b?style=for-the-badge)](#)
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
@@ -60,7 +60,8 @@ Nível 1 (Conceitos) ──> Nível 2 (Patterns) ──> Nível 3 (Arquitetura) 
 | 📁 **Nível 3.5** | 🏗️ [**Estrutura do Código & Módulos**](docs/codebase_structure.md) | Mapeamento completo dos 84 módulos e árvore de diretórios |
 | 🟣 **Nível 4** | 👥 [**Protocolo Vision Quest**](docs/vision_quest.md) | Mente sintética, dinâmica adversarial e Conselho de Agentes |
 | 🔵 **Nível 5** | 📦 [**Produtização & Governança**](docs/productization_and_holistic_guide.md) | Benchmark (Aider/Continue), Teto 8.5GB VRAM no M4 e OpenTelemetry |
-| 📊 **Nível 6** | 📈 [**Resultados & Benchmarks Reais**](docs/benchmarks.md) | 170 testes (100% PASS), 25 asserções quantitativas e latências |
+| 📊 **Nível 6** | 📈 [**Resultados & Benchmarks Reais**](docs/benchmarks.md) | 186 testes (100% PASS), redução AST 82.2%, STE-100 46.0% e latências |
+| ⚠️ **Limites** | 🛡️ [**Relatório de Limites da Plataforma**](docs/platform_limits.md) | Teto 8.5 GB VRAM no M4, 14 Gi SSD, limites de runtime e A2A |
 | ⚙️ **Anatomia** | 🔬 [**Anatomia da Centrífuga de Tokens**](docs/anatomy/singularity_centrifuge.html) | Visualização interativa e mapeamento mecânico laboratorial |
 
 ---
@@ -73,11 +74,14 @@ Nível 1 (Conceitos) ──> Nível 2 (Patterns) ──> Nível 3 (Arquitetura) 
 
 Em máquinas com 16 GB de RAM, o sistema operacional e aplicativos ocupam 6-8 GB. O **`DynamicAgentGovernor`** assegura um **teto rígido de 8.5 GB de VRAM**, mantendo mais de **7.5 GB livres** e impedindo swap de disco a todo custo.
 
-* **Tríade Ativa Atual:** `deepseek-r1:1.5b` (0.91 GB) + `qwen2.5-coder:7b` (4.43 GB) + `nomic-embed` (0.31 GB) = **4.74 GB VRAM**.
-* **Velocidades Medidas ao Vivo:**
-  - `deepseek-r1:1.5b`: **78.05 tokens/s** (TTFT: 49.16 ms).
-  - `qwen2.5-coder:3b`: **41.78 tokens/s** (TTFT: 96.21 ms).
-  - `qwen2.5-coder:7b`: **20.13 tokens/s** (TTFT: 202.10 ms).
+* **Tríade Ativa Fixa (`keep_alive: -1`):** `deepseek-r1:1.5b` (~0.95 GB) + `qwen2.5-coder:7b` (4.43 GB) + `nomic-embed-text` (0.31 GB) = **~5.7 GB VRAM**.
+* **Modelos Sob Demanda (`keep_alive: 3m`):** `smollm2:1.7b`, `qwen2.5-coder:3b`, `hermes3:3b`, `granite3-dense:2b`, `llama3.2:1b`, `qwen2-math:1.5b`, `llama-guard3:1b` e `deepseek-r1:7b` carregam sob demanda e expiram após 3 minutos para preservar os 16 GB de RAM (veja [**Limites da Plataforma**](docs/platform_limits.md)).
+* **Velocidades Medidas ao Vivo (Mac M4):**
+  - `deepseek-r1:1.5b`: **73.38 tokens/s** (TTFT: 127.92 ms).
+  - `smollm2:1.7b`: **44.03 tokens/s** (TTFT: 53.86 ms).
+  - `qwen2.5-coder:3b`: **38.63 tokens/s** (TTFT: 97.22 ms).
+  - `qwen2.5-coder:7b`: **17.69 tokens/s** (TTFT: 210.43 ms, 4.43 GB VRAM).
+  - `nomic-embed-text`: **528.85 ms** (768 dimensões, 0.31 GB VRAM).
 
 ---
 
@@ -118,17 +122,52 @@ singularity doctor
 # Iniciar servidor MCP Universal (para Antigravity, Cursor e Claude Desktop)
 singularity mcp
 
-# Executar suíte completa de testes (170 testes)
-pytest -v
+# Iniciar servidor A2A (Google Agent2Agent HTTP + JSON-RPC na porta 8766)
+singularity a2a
+
+# Executar suíte completa de testes
+pytest -q
 ```
 
 > 📖 **Instruções Detalhadas de Instalação:** Veja o guia completo com todas as flags e modos isolados em [**`docs/quickstart_and_cli.md`**](docs/quickstart_and_cli.md).
 
 ---
 
+## 🛠️ Ferramentas MCP Locais (`local-llm-mcp`)
+
+O servidor `src/adapters/inbound/mcp_adapter.py` expõe **15 ferramentas** via Stdio JSON-RPC com telemetria automática em `~/.gemini/config/local_models_usage.json`:
+
+| Tool MCP | Modelo Local Padrão | Função |
+| :--- | :---: | :--- |
+| `query_local_llm` | `deepseek-r1:1.5b` | Inferência local genérica com custo zero em nuvem |
+| `local_extract_json` | `deepseek-r1:1.5b` | Extração estruturada JSON / regex |
+| `local_format_code` | `qwen2.5-coder:3b` | Formatação, boilerplate e refatoração leve |
+| `local_semantic_search` | `nomic-embed-text` | Busca semântica AST-aware em RAM |
+| `local_draft_patch` | `qwen2.5-coder:7b` | Patch cirúrgico via `UnifiedExecutionPipeline` + AST |
+| `local_distill_session` | `hermes3:3b` | Destilação epistêmica de sessão (<500 tokens) |
+| `local_adversarial_review` | `deepseek-r1:1.5b` + `qwen2.5-coder:7b` | Auditoria Skeptic + refinamento Builder com validação AST |
+| `compress_ast` | AST In-Memory | Poda corpos mantendo assinaturas (>68% redução) |
+| `route_task` | `HybridRoutingEngine` | Classifica complexidade (Tier 0 local vs Cloud) |
+| `get_vram_status` | `DynamicAgentGovernor` | Estado do teto de 8.5 GB VRAM e modelos ativos |
+| `refine_prompt_ste100` | `smollm2:1.7b` / System 0 | Linter e reescrita ASD-STE100 (<=20 palavras/frase, voz ativa) |
+| `local_math_solve` | System 0 AST + `deepseek-r1:1.5b` | Cálculo determinístico AST e tradução TIR para linguagem natural |
+| `local_security_audit` | System 0 Regex + `llama-guard3:1b` | Auditoria de segredos, PII e *prompt injection* |
+| `local_generate_tests` | `qwen2.5-coder:3b` + AST | Geração local de testes `pytest` validados em RAM |
+| `local_sql_query` | `qwen2.5-coder:3b` + `sqlite3` | Síntese e execução read-only de queries SQLite |
+
+---
+
+## 🤝 Protocolo A2A (Google Agent2Agent)
+
+O servidor [a2a_adapter.py](src/adapters/inbound/a2a_adapter.py) expõe o Conselho Neural via HTTP + JSON-RPC 2.0 (`singularity a2a --port 8766`):
+* **`GET /.well-known/agent.json`**: Agent Card com as skills `builder`, `skeptic`, `scout`, `distiller`, `ste100`, `math`, `security`, `tests` e `sql`.
+* **`POST /`**: Métodos `tasks/send`, `tasks/get` e `tasks/cancel` integrados ao `SwarmOrchestrator` e `AdversarialReflector`.
+
+---
+
 ## 📊 Veredito de Qualidade & CI/CD em Produção
 
-* **Status da Suíte:** **170 testes aprovados em 1.49s** (`pytest`).
-* **Grafo de Arquitetura:** **84/84 módulos rastreados** e alcançáveis (`scripts/reachability.py`).
+* **Status da Suíte:** **186 testes aprovados** (`pytest -q`).
+* **Grafo de Arquitetura:** **90/90 módulos rastreados** e alcançáveis (`scripts/reachability.py`).
 * **Linter & Qualidade:** **Zero erros ou alertas** (`ruff check src scripts tests`).
 * **CI/CD Paralelo:** 29 jobs executados em paralelo com path-filtering e caching de dependências no GitHub Actions.

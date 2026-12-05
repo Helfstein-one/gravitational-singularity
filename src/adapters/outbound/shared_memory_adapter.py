@@ -56,10 +56,21 @@ class SharedMemoryRingBuffer:
         else:
             try:
                 self._shm = shared_memory.SharedMemory(name=self.name, create=False)
+                # Client process does not own the segment lifecycle; avoid false leak warnings
+                if resource_tracker is not None and hasattr(self._shm, "_name"):
+                    try:
+                        resource_tracker.unregister(self._shm._name, "shared_memory")
+                    except Exception:
+                        pass
             except FileNotFoundError:
                 # Fallback: create on the fly if client connects first
                 self._shm = shared_memory.SharedMemory(name=self.name, create=True, size=self.size)
                 self._init_header()
+                if resource_tracker is not None and hasattr(self._shm, "_name"):
+                    try:
+                        resource_tracker.unregister(self._shm._name, "shared_memory")
+                    except Exception:
+                        pass
 
         atexit.register(self.close)
 

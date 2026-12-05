@@ -4,6 +4,7 @@ from src.application.dynamic_agent_governor import DynamicAgentGovernor
 from src.application.repo_map_pagerank_engine import RepoMapPageRankEngine
 from src.application.hybrid_routing_engine import HybridRoutingEngine
 from src.ports.inbound.hybrid_routing_port import ExecutionTier
+from src.ports.outbound.llm_client_port import ILLMClient
 
 @dataclass
 class SwarmAgentTask:
@@ -11,6 +12,7 @@ class SwarmAgentTask:
     role: str  # "builder", "skeptic", "scout", "distiller"
     instruction: str
     target_file: Optional[str] = None
+    context: str = ""
 
 @dataclass
 class SwarmTaskResult:
@@ -38,10 +40,12 @@ class SwarmOrchestrator:
         governor: Optional[DynamicAgentGovernor] = None,
         repo_map_engine: Optional[RepoMapPageRankEngine] = None,
         routing_engine: Optional[HybridRoutingEngine] = None,
+        llm_client: Optional[ILLMClient] = None,
     ) -> None:
         self.governor = governor or DynamicAgentGovernor(vram_budget_cap_gb=8.5)
         self.repo_map_engine = repo_map_engine or RepoMapPageRankEngine()
         self.routing_engine = routing_engine or HybridRoutingEngine()
+        self.llm_client = llm_client
 
     def plan_swarm_execution(
         self,
@@ -69,7 +73,7 @@ class SwarmOrchestrator:
         }
 
     def execute_swarm_task(self, task: SwarmAgentTask) -> SwarmTaskResult:
-        """Executes task with dynamic VRAM time-slicing."""
+        """Executes task with dynamic VRAM time-slicing (live via ILLMClient when configured, dry-run otherwise)."""
         model_name = self.ROLE_MODEL_MAPPING.get(task.role, "smollm2:1.7b")
         activated = self.governor.request_model_activation(model_name)
         if not activated:
@@ -77,8 +81,33 @@ class SwarmOrchestrator:
 
         vram_allocated = self.governor._active_models.get(model_name, 0.0)
 
-        # Simulation of task execution
-        result_payload = f"[{task.role.upper()} via {model_name}] Completed '{task.instruction}' on {task.target_file}"
+        if self.llm_client is not None:
+            try:
+                if task.role == "scout":
+                    vec = self.llm_client.embed(task.instruction, model=model_name)
+                    result_payload = (
+                        f"[SCOUT via {model_name}] Embedded query ({len(vec)} dims) for {task.target_file}"
+                    )
+                else:
+                    ctx_block = f"\n\nContext:\n{task.context}" if task.context else ""
+                    prompt = f"Role: {task.role}\nTarget: {task.target_file or 'workspace'}\nTask: {task.instruction}{ctx_block}"
+                    raw = self.llm_client.generate(
+                        prompt=prompt,
+                        model=model_name,
+                        system_prompt=f"You are the {task.role} agent in Gravitational Singularity. Be concise and precise.",
+                    )
+                    result_payload = f"[{task.role.upper()} via {model_name}] {raw.strip()}"
+            except Exception as exc:
+                return SwarmTaskResult(
+                    task_id=task.task_id,
+                    role=task.role,
+                    status="ERROR",
+                    output=f"[{task.role.upper()} via {model_name}] Error: {exc}",
+                    vram_used_gb=vram_allocated,
+                )
+        else:
+            # Deterministic dry-run when no LLM client is injected
+            result_payload = f"[{task.role.upper()} via {model_name}] Completed '{task.instruction}' on {task.target_file}"
 
         return SwarmTaskResult(
             task_id=task.task_id,

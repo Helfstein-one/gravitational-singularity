@@ -121,6 +121,10 @@ def run_doctor(args: argparse.Namespace) -> int:
         "qwen2.5-coder:7b",
         "hermes3:3b",
         "deepseek-r1:1.5b",
+        "deepseek-r1:7b",
+        "smollm2:1.7b",
+        "granite3-dense:2b",
+        "llama3.2:1b",
     ]
     missing_models = [m for m in recommended_models if m not in info["ollama_models"] and m.split(":")[0] not in [im.split(":")[0] for im in info["ollama_models"]]]
 
@@ -164,6 +168,11 @@ def main() -> int:
     mcp_parser = subparsers.add_parser("mcp", help="Run Universal Model Context Protocol (MCP) server over Stdio.")
     mcp_parser.add_argument("--transport", default="stdio", choices=["stdio"], help="MCP transport protocol (default: stdio)")
 
+    # a2a subcommand
+    a2a_parser = subparsers.add_parser("a2a", help="Run Google Agent2Agent (A2A) HTTP + JSON-RPC server.")
+    a2a_parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
+    a2a_parser.add_argument("--port", type=int, default=8766, help="Bind port (default: 8766)")
+
     args = parser.parse_args()
 
     if args.command == "doctor":
@@ -176,6 +185,10 @@ def main() -> int:
         from src.adapters.inbound.universal_mcp_server import UniversalMCPServer
         server = UniversalMCPServer()
         server.run_stdio()
+        return 0
+    elif args.command == "a2a":
+        from src.adapters.inbound.a2a_adapter import run_a2a_server
+        run_a2a_server(host=args.host, port=args.port)
         return 0
     else:
         # Default behavior when invoked without arguments: run doctor

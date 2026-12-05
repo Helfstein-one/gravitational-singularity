@@ -15,8 +15,16 @@ from src.domain.exceptions import ModelInferenceError
 class OllamaClientAdapter(ILLMClient):
     """Concrete implementation of ILLMClient for local Ollama daemon."""
 
+    # Core triad stays resident; secondary/heavy models use short keep_alive to protect 16GB RAM
+    PINNED_MODELS = {"qwen2.5-coder:7b", "deepseek-r1:1.5b", "nomic-embed-text", "nomic-embed-text:latest"}
+
     def __init__(self, base_url: str = "http://127.0.0.1:11434"):
         self.base_url = base_url.rstrip("/")
+
+    def _resolve_keep_alive(self, model: str) -> int | str:
+        if model in self.PINNED_MODELS:
+            return -1
+        return "3m"
 
     def generate(
         self,
@@ -27,10 +35,11 @@ class OllamaClientAdapter(ILLMClient):
         response_format: str | dict[str, Any] | None = None,
         grammar: str | None = None,
     ) -> str:
-        # Zero cold-swap (keep_alive: -1) and KV-cache prefill preservation (num_keep)
+        keep_alive = self._resolve_keep_alive(model)
+        # Zero cold-swap for core triad (-1), short TTL ("3m") for secondary/heavy models
         options: dict[str, Any] = {
             "temperature": temperature,
-            "keep_alive": -1,
+            "keep_alive": keep_alive,
             "f16_kv": True,
         }
         if grammar:
@@ -44,7 +53,7 @@ class OllamaClientAdapter(ILLMClient):
             "model": model,
             "prompt": prompt,
             "stream": False,
-            "keep_alive": -1,
+            "keep_alive": keep_alive,
             "options": options,
         }
         if system_prompt:

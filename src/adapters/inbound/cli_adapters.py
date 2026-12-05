@@ -32,7 +32,12 @@ def get_holistic_orchestrator():
     estimator = TokenSavingsEstimator()
     grammar = GrammarDecodingAdapter()
     otel = OpenTelemetryExporter()
-    swarm = SwarmOrchestrator(governor=governor, repo_map_engine=repo_map, routing_engine=router)
+    swarm = SwarmOrchestrator(
+        governor=governor,
+        repo_map_engine=repo_map,
+        routing_engine=router,
+        llm_client=OllamaClientAdapter(),
+    )
     mcp = UniversalMCPServer()
     return {
         "governor": governor,

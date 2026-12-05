@@ -1,6 +1,6 @@
-# 🧠 Matriz de 12 Modelos Locais no Apple Silicon
+# 🧠 Matriz dos 11 Modelos Locais no Apple Silicon M4
 
-Como transformamos um **MacBook Air de 16GB de RAM** em uma estação de trabalho agêntica autônoma sem estourar a memória unificada nem depender de APIs pagas para tarefas mecânicas.
+Como transformamos um **MacBook M4 de 16 GB de RAM** em uma estação agêntica autônoma respeitando o **teto de 8.5 GB VRAM** sem swap de disco.
 
 ---
 
@@ -51,22 +51,21 @@ xychart-beta
 
 ---
 
-## 2. Dicionário Operacional dos 12 Modelos Locais
+## 2. Dicionário Operacional dos 11 Modelos Ativos no Ollama (M4)
 
-| # | Modelo | Tamanho (VRAM) | Categoria | Papel Específico no Antigravity |
+| # | Modelo | Disco / VRAM | Keep-Alive | Papel Específico no Gravitational Singularity |
 | :-: | :--- | :---: | :---: | :--- |
-| **1** | **`qwen2.5-coder:7b`** | 4.43 GB | Code Generation | **Builder Elite:** Refatorações pesadas, geração de módulos inteiros, arquitetura de classes e algoritmos complexos a ~21 tok/s. |
-| **2** | **`qwen2.5-coder:3b`** | 1.89 GB | Fast Coding | **Builder Ágil:** Esboço de funções utilitárias, testes unitários, scripts rápidos e conversão de schemas a ~43 tok/s. |
-| **3** | **`smollm2:1.7b`** | 0.98 GB | Micro-Coding / Triage | **Micro-Worker / Fast Coder:** Resolução instantânea de docstrings, tipagem, formatação, regex e correções pontuais a ~50 tok/s. |
-| **4** | **`deepseek-r1:1.5b`** | 0.91 GB | Reasoning / CoT | **Skeptic Auditor:** Raciocínio com cadeia de pensamento estruturada para extrair schemas JSON estritos e validar lógica adversarial a ~78 tok/s. |
-| **5** | **`nomic-embed-text`** | 0.31 GB | Vector Embeddings | **Scout / RAG:** Gera vetores de 768 dimensões com janela de 8192 tokens para busca semântica AST cirúrgica no código. |
-| **6** | **`hermes3:3b`** | 2.00 GB | Agentic / Function Calling | **Scribe Epistêmico:** Destila históricos de conversas de +2M tokens em resumos de estado de <500 tokens (`session_state.md`). |
-| **7** | **`granite3.1-moe:3b`** | 1.40 GB | Mixture-of-Experts | **Tool Master / Function Caller:** Roteamento agêntico e resolução nativa de tool-calls com alta velocidade. |
-| **8** | **`granite3-dense:2b`** | 1.60 GB | Enterprise Reasoning | **RAG Reasoner:** Analisa blocos recuperados do repositório e sintetiza contexto para o orquestrador. |
-| **9** | **`mau-llm-1.0-c`** | 0.41 GB | Micro-Coder | **Linter & Formatter:** Micro-tarefas de formatação instantânea, correção de indentação e pequenas correções de estilo. |
-| **10** | **`mau-llm-1.0-r`** | 0.41 GB | Micro-Reasoning | **Fast Checker:** Validações booleanas e checagens lógicas rápidas de baixa latência (<15ms). |
-| **11** | **`mau-llm-1.0-g`** | 0.41 GB | Micro-General | **Triage Agent:** Triagem de intenção do usuário e roteamento de comandos. |
-| **12** | **`llama3.2:1b`** | 1.23 GB | General NLP | **Assistant Geral:** Resumos rápidos de documentação e redação de mensagens convencionais de commit. |
+| **1** | **`qwen2.5-coder:7b`** | 4.7 GB (4.43 GB VRAM) | `-1` (Fixo) | **Builder Elite:** Patches cirúrgicos (`local_draft_patch`) e refinamento adversarial (`17.69 tok/s`). |
+| **2** | **`deepseek-r1:1.5b`** | 1.1 GB (~0.95 GB VRAM) | `-1` (Fixo) | **Skeptic & Math TIR:** Auditoria adversarial, extração JSON e tradução TIR (`73.38 tok/s`). |
+| **3** | **`nomic-embed-text:latest`** | 274 MB (0.31 GB VRAM) | `-1` (Fixo) | **Scout / RAG:** Embeddings de 768 dimensões para busca semântica AST (`528.85 ms`). |
+| **4** | **`qwen2.5-coder:3b`** | 1.9 GB | `3m` | **Test-Writer, SQL & Formatter:** Gera testes `pytest`, SQLite `SELECT` e formatação (`38.63 tok/s`). |
+| **5** | **`smollm2:1.7b`** | 1.8 GB | `3m` | **ASD-STE100 Refiner:** Reescreve prompts verbosos para Simplified Technical English (`44.03 tok/s`). |
+| **6** | **`hermes3:3b`** | 2.0 GB | `3m` | **Scribe Epistêmico:** Destilação de sessão (`local_distill_session`) para `<500` tokens. |
+| **7** | **`llama-guard3:1b`** | 1.6 GB | `3m` | **Security Guardian:** Auditoria local de segredos, PII e *prompt injection* (`local_security_audit`). |
+| **8** | **`qwen2-math:1.5b`** | 934 MB | `3m` | **Math TIR Fallback:** Modelo matemático auxiliar sob demanda. |
+| **9** | **`granite3-dense:2b`** | 1.6 GB | `3m` | **RAG Reasoner:** Síntese de contexto recuperado no repositório. |
+| **10** | **`llama3.2:1b`** | 1.3 GB | `3m` | **General NLP:** Tarefas leves de resumo e classificação de texto. |
+| **11** | **`deepseek-r1:7b`** | 4.7 GB | `3m` | **Reasoning Pesado:** Uso isolado sob demanda (evicção LRU pelo `DynamicAgentGovernor`). |
 
 ---
 
