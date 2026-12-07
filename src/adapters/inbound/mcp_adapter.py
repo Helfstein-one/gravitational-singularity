@@ -43,177 +43,177 @@ MODEL_MAP = {
 TOOLS = [
     {
         "name": "query_local_llm",
-        "description": "Execute local LLM inference via Ollama (zero-token cloud cost, ultra-low latency on Mac Apple Silicon).",
+        "description": "Run local Ollama inference at zero cloud cost.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "prompt": {"type": "string", "description": "The prompt to send to the local LLM"},
-                "model": {"type": "string", "description": "Model tag (e.g., deepseek-r1:1.5b, qwen2.5-coder:3b, hermes3:3b)", "default": "deepseek-r1:1.5b"},
-                "system": {"type": "string", "description": "Optional system prompt", "default": ""}
+                "prompt": {"type": "string", "description": "Prompt text"},
+                "model": {"type": "string", "description": "Ollama model tag", "default": "deepseek-r1:1.5b"},
+                "system": {"type": "string", "description": "System prompt", "default": ""}
             },
             "required": ["prompt"]
         }
     },
     {
         "name": "local_extract_json",
-        "description": "Extract structured JSON, schema, or regex patterns using local deepseek-r1:1.5b reasoning without cloud token spend.",
+        "description": "Extract structured JSON via deepseek-r1:1.5b.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "text": {"type": "string", "description": "Source text to extract information from"},
-                "schema_description": {"type": "string", "description": "Description of the desired JSON schema"}
+                "text": {"type": "string", "description": "Input text"},
+                "schema_description": {"type": "string", "description": "Target JSON schema"}
             },
             "required": ["text", "schema_description"]
         }
     },
     {
         "name": "local_format_code",
-        "description": "Format, generate simple boilerplate, or perform simple lint/refactor on code snippets using local coding model.",
+        "description": "Format or refactor code snippets via qwen2.5-coder:3b.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "code": {"type": "string", "description": "Source code snippet"},
-                "instruction": {"type": "string", "description": "Formatting or lint instruction"}
+                "code": {"type": "string", "description": "Code snippet"},
+                "instruction": {"type": "string", "description": "Format instruction"}
             },
             "required": ["code", "instruction"]
         }
     },
     {
         "name": "local_semantic_search",
-        "description": "Performs local AST-aware semantic code search across the codebase using Ollama nomic-embed-text embeddings.",
+        "description": "Run Hybrid RRF + AST semantic search via nomic-embed-text.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "query": {"type": "string", "description": "Natural language or code query to find"},
-                "dir_path": {"type": "string", "description": "Directory to search", "default": "."},
-                "top_k": {"type": "integer", "description": "Number of top results to return", "default": 4}
+                "query": {"type": "string", "description": "Search query"},
+                "dir_path": {"type": "string", "description": "Target directory", "default": "."},
+                "top_k": {"type": "integer", "description": "Result count", "default": 4}
             },
             "required": ["query"]
         }
     },
     {
         "name": "local_draft_patch",
-        "description": "Executes a surgical ponytail code patch locally using local qwen2.5-coder:7b with in-memory AST validation. Zero cloud token cost.",
+        "description": "Draft and validate surgical patch via qwen2.5-coder:7b.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "file_path": {"type": "string", "description": "Path to the target file to modify"},
-                "instruction": {"type": "string", "description": "Specific instruction of what to modify in the code"},
-                "target_symbol": {"type": "string", "description": "Optional function or class name to focus on", "default": ""}
+                "file_path": {"type": "string", "description": "Target file path"},
+                "instruction": {"type": "string", "description": "Patch instruction"},
+                "target_symbol": {"type": "string", "description": "Target symbol", "default": ""}
             },
             "required": ["file_path", "instruction"]
         }
     },
     {
         "name": "local_distill_session",
-        "description": "Distills verbose session notes or conversation excerpts into concise verified facts and decisions (<500 tokens) using local hermes3:3b.",
+        "description": "Distill session notes (<500 tokens) via hermes3:3b.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "content": {"type": "string", "description": "Raw session transcript or notes to distill"},
-                "focus": {"type": "string", "description": "Optional focus area or objective", "default": ""}
+                "content": {"type": "string", "description": "Session notes"},
+                "focus": {"type": "string", "description": "Focus objective", "default": ""}
             },
             "required": ["content"]
         }
     },
     {
         "name": "local_adversarial_review",
-        "description": "Runs local Builder (qwen2.5-coder:7b) + Skeptic (deepseek-r1:1.5b) adversarial code audit and refinement with in-memory AST validation.",
+        "description": "Audit and refine code via SMT + Skeptic + Builder.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "code": {"type": "string", "description": "Initial source code to audit and refine"},
-                "task_instruction": {"type": "string", "description": "What the code is supposed to do"},
-                "language": {"type": "string", "description": "Programming language", "default": "python"}
+                "code": {"type": "string", "description": "Source code"},
+                "task_instruction": {"type": "string", "description": "Expected behavior"},
+                "language": {"type": "string", "description": "Language", "default": "python"}
             },
             "required": ["code", "task_instruction"]
         }
     },
     {
         "name": "compress_ast",
-        "description": "Prunes implementation bodies preserving signatures and types (>68% token reduction) in RAM.",
+        "description": "Strip function bodies in RAM (>68% token reduction).",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "code": {"type": "string", "description": "Source code to compress"},
-                "language": {"type": "string", "description": "Programming language", "default": "python"}
+                "code": {"type": "string", "description": "Source code"},
+                "language": {"type": "string", "description": "Language", "default": "python"}
             },
             "required": ["code"]
         }
     },
     {
         "name": "route_task",
-        "description": "Evaluates task complexity and selects optimal execution tier (Tier 0 local vs Cloud Pro).",
+        "description": "Classify task complexity for Tier 0 vs Cloud routing.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "prompt": {"type": "string", "description": "Task prompt to classify"},
-                "context": {"type": "string", "description": "Optional code context", "default": ""}
+                "prompt": {"type": "string", "description": "Task prompt"},
+                "context": {"type": "string", "description": "Code context", "default": ""}
             },
             "required": ["prompt"]
         }
     },
     {
         "name": "get_vram_status",
-        "description": "Reports DynamicAgentGovernor VRAM budget cap (8.5 GB), allocated GB, and active local models.",
+        "description": "Report live VRAM cap (8.5 GB) and active models.",
         "inputSchema": {"type": "object", "properties": {}}
     },
     {
         "name": "refine_prompt_ste100",
-        "description": "Refines verbose prompts into ASD-STE100 Simplified Technical English (<=20 words/sentence, active voice, zero hedging) using System-0 linter + smollm2:1.7b.",
+        "description": "Rewrite prompt into ASD-STE100 (<=20 words/sentence).",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "prompt": {"type": "string", "description": "Prompt text to lint and refine"},
-                "use_llm": {"type": "boolean", "description": "Use local smollm2:1.7b when lint finds violations", "default": True}
+                "prompt": {"type": "string", "description": "Prompt text"},
+                "use_llm": {"type": "boolean", "description": "Use smollm2:1.7b on violations", "default": True}
             },
             "required": ["prompt"]
         }
     },
     {
         "name": "local_math_solve",
-        "description": "Solves arithmetic and math word problems with 0% calculation hallucination via System-0 AST evaluator + Tier-0 TIR translation.",
+        "description": "Solve math deterministically via AST + TIR.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "query": {"type": "string", "description": "Math expression or natural-language math problem"}
+                "query": {"type": "string", "description": "Math expression or problem"}
             },
             "required": ["query"]
         }
     },
     {
         "name": "local_security_audit",
-        "description": "Audits code or prompts for hardcoded secrets, PII, and prompt injection using System-0 regex + llama-guard3:1b.",
+        "description": "Scan secrets, PII, and injections via regex + llama-guard3:1b.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "text": {"type": "string", "description": "Prompt or code text to audit"},
-                "use_llm": {"type": "boolean", "description": "Run llama-guard3:1b when regex passes", "default": True}
+                "text": {"type": "string", "description": "Text or code"},
+                "use_llm": {"type": "boolean", "description": "Use llama-guard3:1b", "default": True}
             },
             "required": ["text"]
         }
     },
     {
         "name": "local_generate_tests",
-        "description": "Generates pytest unit tests for Python code locally using qwen2.5-coder:3b with AST syntax validation.",
+        "description": "Generate AST-validated pytest unit tests via qwen2.5-coder:3b.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "source_code": {"type": "string", "description": "Python source code to test"},
-                "focus": {"type": "string", "description": "Optional focus or edge cases", "default": ""}
+                "source_code": {"type": "string", "description": "Python code"},
+                "focus": {"type": "string", "description": "Edge cases", "default": ""}
             },
             "required": ["source_code"]
         }
     },
     {
         "name": "local_sql_query",
-        "description": "Synthesizes a read-only SQLite SELECT query from schema DDL using qwen2.5-coder:3b and optionally runs it.",
+        "description": "Generate read-only SQLite SELECT query via qwen2.5-coder:3b.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "question": {"type": "string", "description": "Natural-language data question"},
-                "schema_ddl": {"type": "string", "description": "SQLite CREATE TABLE DDL"},
-                "db_path": {"type": "string", "description": "Optional path to SQLite DB (read-only)", "default": ""}
+                "question": {"type": "string", "description": "Data question"},
+                "schema_ddl": {"type": "string", "description": "CREATE TABLE DDL"},
+                "db_path": {"type": "string", "description": "Optional SQLite DB path", "default": ""}
             },
             "required": ["question", "schema_ddl"]
         }
@@ -245,6 +245,16 @@ class McpServer:
         self.sql_agent = SqlDataAgent(llm_client=self.llm)
         self.prompt_cache = SemanticPromptCache()
         self.rrf = HybridSearchRRFEngine()
+
+    def _cached_text_call(self, cache_key: str, model: str, producer: Any) -> str:
+        """Looks up SemanticPromptCache before invoking local LLM, storing misses."""
+        hit = self.prompt_cache.lookup(cache_key)
+        if hit.is_hit and "output" in hit.template_patch:
+            return str(hit.template_patch["output"])
+        output = producer()
+        self.prompt_cache.store(cache_key, {"output": output}, tokens_saved=max(1, len(output) // 4))
+        self._record_local_usage(model=model, tokens=max(1, len(output) // 4))
+        return output
 
     def handle_request(self, req: dict[str, Any]) -> dict[str, Any] | None:
         method = req.get("method")
@@ -279,13 +289,11 @@ class McpServer:
                 prompt = args.get("prompt", "")
                 model = args.get("model", MODEL_MAP["reasoning"])
                 system = args.get("system", "")
-                cache_key = f"{model}::{system}::{prompt}"
-                hit = self.prompt_cache.lookup(cache_key)
-                if hit.is_hit and "output" in hit.template_patch:
-                    return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": hit.template_patch["output"]}]}}
-                output = self.llm.generate(prompt=prompt, model=model, system_prompt=system)
-                self.prompt_cache.store(cache_key, {"output": output}, tokens_saved=max(1, len(output) // 4))
-                self._record_local_usage(model=model, tokens=max(1, (len(prompt) + len(output)) // 4))
+                output = self._cached_text_call(
+                    f"llm::{model}::{system}::{prompt}",
+                    model,
+                    lambda: self.llm.generate(prompt=prompt, model=model, system_prompt=system),
+                )
                 return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": output}]}}
 
             if name == "local_extract_json":
@@ -293,8 +301,11 @@ class McpServer:
                 schema = args.get("schema_description", "")
                 prompt = f"Extract structured JSON from text:\nSpec: {schema}\n\nText:\n{text}\n\nOutput pure JSON."
                 model = MODEL_MAP["reasoning"]
-                output = self.llm.generate(prompt=prompt, model=model, response_format="json")
-                self._record_local_usage(model=model, tokens=max(1, (len(prompt) + len(output)) // 4))
+                output = self._cached_text_call(
+                    f"json::{schema}::{text}",
+                    model,
+                    lambda: self.llm.generate(prompt=prompt, model=model, response_format="json"),
+                )
                 return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": output}]}}
 
             if name == "local_format_code":
@@ -302,8 +313,11 @@ class McpServer:
                 instruction = args.get("instruction", "")
                 prompt = f"Instruction: {instruction}\n\nCode:\n{code}"
                 model = MODEL_MAP["coding"]
-                output = self.llm.generate(prompt=prompt, model=model)
-                self._record_local_usage(model=model, tokens=max(1, (len(prompt) + len(output)) // 4))
+                output = self._cached_text_call(
+                    f"fmt::{instruction}::{code}",
+                    model,
+                    lambda: self.llm.generate(prompt=prompt, model=model),
+                )
                 return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": output}]}}
 
             if name == "local_semantic_search":

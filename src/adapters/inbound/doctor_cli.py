@@ -124,7 +124,6 @@ def run_doctor(args: argparse.Namespace) -> int:
         "phi4-mini:3.8b",
         "hermes3:3b",
         "deepseek-r1:1.5b",
-        "deepseek-r1:7b",
         "smollm2:1.7b",
         "llama-guard3:1b",
     ]

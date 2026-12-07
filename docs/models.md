@@ -1,6 +1,6 @@
-# 🧠 Matriz dos 11 Modelos Locais no Apple Silicon M4
+# 🧠 Matriz dos 9 Modelos Locais Otimizados no Apple Silicon M4
 
-Como transformamos um **MacBook M4 de 16 GB de RAM** em uma estação agêntica autônoma respeitando o **teto de 8.5 GB VRAM** sem swap de disco.
+Como transformamos um **MacBook M4 de 16 GB de RAM** em uma estação agêntica autônoma respeitando o **teto de 8.5 GB VRAM** sem swap de disco e com **15 Gi livres em SSD**.
 
 ---
 
@@ -51,21 +51,19 @@ xychart-beta
 
 ---
 
-## 2. Dicionário Operacional dos 11 Modelos Ativos no Ollama (M4)
+## 2. Dicionário Operacional dos 9 Modelos Ativos no Ollama (M4)
 
 | # | Modelo | Disco / VRAM | Keep-Alive | Papel Específico no Gravitational Singularity |
 | :-: | :--- | :---: | :---: | :--- |
-| **1** | **`qwen2.5-coder:7b`** | 4.7 GB (4.43 GB VRAM) | `-1` (Fixo) | **Builder Elite:** Patches cirúrgicos (`local_draft_patch`) e refinamento adversarial (`17.69 tok/s`). |
-| **2** | **`deepseek-r1:1.5b`** | 1.1 GB (~0.95 GB VRAM) | `-1` (Fixo) | **Skeptic & Math TIR:** Auditoria adversarial, extração JSON e tradução TIR (`73.38 tok/s`). |
-| **3** | **`nomic-embed-text:latest`** | 274 MB (0.31 GB VRAM) | `-1` (Fixo) | **Scout / RAG:** Embeddings de 768 dimensões para busca semântica AST (`528.85 ms`). |
-| **4** | **`qwen2.5-coder:3b`** | 1.9 GB | `3m` | **Test-Writer, SQL & Formatter:** Gera testes `pytest`, SQLite `SELECT` e formatação (`38.63 tok/s`). |
-| **5** | **`smollm2:1.7b`** | 1.8 GB | `3m` | **ASD-STE100 Refiner:** Reescreve prompts verbosos para Simplified Technical English (`44.03 tok/s`). |
-| **6** | **`hermes3:3b`** | 2.0 GB | `3m` | **Scribe Epistêmico:** Destilação de sessão (`local_distill_session`) para `<500` tokens. |
-| **7** | **`llama-guard3:1b`** | 1.6 GB | `3m` | **Security Guardian:** Auditoria local de segredos, PII e *prompt injection* (`local_security_audit`). |
-| **8** | **`qwen2-math:1.5b`** | 934 MB | `3m` | **Math TIR Fallback:** Modelo matemático auxiliar sob demanda. |
-| **9** | **`granite3-dense:2b`** | 1.6 GB | `3m` | **RAG Reasoner:** Síntese de contexto recuperado no repositório. |
-| **10** | **`llama3.2:1b`** | 1.3 GB | `3m` | **General NLP:** Tarefas leves de resumo e classificação de texto. |
-| **11** | **`deepseek-r1:7b`** | 4.7 GB | `3m` | **Reasoning Pesado:** Uso isolado sob demanda (evicção LRU pelo `DynamicAgentGovernor`). |
+| **1** | **`qwen3:8b`** | 5.2 GB | `3m` | **Builder & Tool Reasoner:** Modelo de última geração para raciocínio multi-arquivo sob demanda. |
+| **2** | **`qwen2.5-coder:7b`** | 4.7 GB (4.43 GB VRAM) | `-1` (Fixo) | **Builder Elite:** Patches cirúrgicos (`local_draft_patch`) e refinamento adversarial (`17.69 tok/s`). |
+| **3** | **`deepseek-r1:1.5b`** | 1.1 GB (~0.95 GB VRAM) | `-1` (Fixo) | **Skeptic & Math TIR:** Auditoria adversarial, extração JSON e tradução TIR (`73.38 tok/s`). |
+| **4** | **`nomic-embed-text:latest`** | 274 MB (0.31 GB VRAM) | `-1` (Fixo) | **Scout / Hybrid RRF:** Embeddings de 768 dimensões fundidos com busca léxica BM25 (`528.85 ms`). |
+| **5** | **`phi4-mini:3.8b`** | 2.5 GB | `3m` | **Lógica Formal & TIR Fallback:** Verificação lógica compacta e fallback matemático. |
+| **6** | **`qwen2.5-coder:3b`** | 1.9 GB | `3m` | **Test-Writer, SQL & Formatter:** Gera testes `pytest`, SQLite `SELECT` e formatação (`38.63 tok/s`). |
+| **7** | **`smollm2:1.7b`** | 1.8 GB | `3m` | **ASD-STE100 Refiner:** Reescreve prompts verbosos para Simplified Technical English (`44.03 tok/s`). |
+| **8** | **`hermes3:3b`** | 2.0 GB | `3m` | **Scribe Epistêmico:** Destilação de sessão (`local_distill_session`) para `<500` tokens. |
+| **9** | **`llama-guard3:1b`** | 1.6 GB | `3m` | **Security Guardian:** Auditoria local de segredos, PII e *prompt injection* (`local_security_audit`). |
 
 ---
 

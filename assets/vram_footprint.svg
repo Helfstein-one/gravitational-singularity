@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 575" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 515" width="100%" height="100%">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d1117"/>
@@ -18,101 +18,85 @@
     </linearGradient>
   </defs>
 
-  <!-- Background -->
-  <rect width="880" height="575" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+  <rect width="880" height="515" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
 
-  <!-- Header -->
   <text x="36" y="38" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">
-    ⚡ 11 Modelos Locais no Apple Silicon M4 (16 GB RAM · 8.5 GB Teto VRAM)
+    ⚡ 9 Modelos Otimizados no Apple Silicon M4 (16 GB RAM · 8.5 GB Teto VRAM)
   </text>
   <text x="36" y="58" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">
-    Tríade Fixa (keep_alive: -1) + Modelos Sob Demanda (keep_alive: 3m) · Medido ao vivo no Ollama
+    Tríade Fixa (keep_alive: -1) + Modelos Sob Demanda (keep_alive: 3m) · num_ctx=8192 · MLX Fallback
   </text>
 
-  <!-- Safe Limit Line (8.5 GB) -->
-  <line x1="680" y1="75" x2="680" y2="475" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="680" y1="75" x2="680" y2="415" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,4"/>
   <rect x="620" y="70" width="120" height="20" rx="4" fill="#ef4444" fill-opacity="0.2"/>
   <text x="680" y="84" fill="#f87171" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
     Teto Seguro: 8.5 GB
   </text>
 
-  <!-- 1. nomic-embed-text (0.31 GB) -->
+  <!-- 1. nomic-embed-text -->
   <text x="36" y="105" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">nomic-embed-text</text>
-  <text x="180" y="105" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Embeddings / RAG (Fixo -1)</text>
-  <rect x="345" y="93" width="22" height="15" rx="3" fill="url(#highlightGrad)"/>
-  <text x="374" y="105" fill="#a7f3d0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">0.31 GB (528 ms)</text>
+  <text x="180" y="105" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Hybrid RRF + RAG (Fixo -1)</text>
+  <rect x="355" y="93" width="22" height="15" rx="3" fill="url(#highlightGrad)"/>
+  <text x="384" y="105" fill="#a7f3d0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">0.31 GB (528 ms)</text>
 
-  <!-- 2. qwen2-math:1.5b (0.93 GB) -->
-  <text x="36" y="137" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">qwen2-math:1.5b</text>
-  <text x="180" y="137" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Math TIR Fallback (3m)</text>
-  <rect x="345" y="125" width="66" height="15" rx="3" fill="url(#barGrad)"/>
-  <text x="419" y="137" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">0.93 GB</text>
+  <!-- 2. deepseek-r1:1.5b -->
+  <text x="36" y="137" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">deepseek-r1:1.5b</text>
+  <text x="180" y="137" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Skeptic &amp; Math TIR (Fixo -1)</text>
+  <rect x="355" y="125" width="68" height="15" rx="3" fill="url(#highlightGrad)"/>
+  <text x="431" y="137" fill="#a7f3d0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">0.95 GB (73.4 t/s)</text>
 
-  <!-- 3. deepseek-r1:1.5b (0.95 GB) -->
-  <text x="36" y="169" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">deepseek-r1:1.5b</text>
-  <text x="180" y="169" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Skeptic &amp; Math TIR (Fixo -1)</text>
-  <rect x="345" y="157" width="68" height="15" rx="3" fill="url(#highlightGrad)"/>
-  <text x="421" y="169" fill="#a7f3d0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">0.95 GB (73.4 t/s)</text>
+  <!-- 3. llama-guard3:1b -->
+  <text x="36" y="169" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">llama-guard3:1b</text>
+  <text x="180" y="169" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Security &amp; PII Guard (3m)</text>
+  <rect x="355" y="157" width="110" height="15" rx="3" fill="url(#barGrad)"/>
+  <text x="473" y="169" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">1.60 GB</text>
 
-  <!-- 4. llama3.2:1b (1.30 GB) -->
-  <text x="36" y="201" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">llama3.2:1b</text>
-  <text x="180" y="201" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">NLP Geral (3m)</text>
-  <rect x="345" y="189" width="92" height="15" rx="3" fill="url(#barGrad)"/>
-  <text x="445" y="201" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">1.30 GB</text>
+  <!-- 4. smollm2:1.7b -->
+  <text x="36" y="201" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">smollm2:1.7b</text>
+  <text x="180" y="201" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">ASD-STE100 Refiner (3m)</text>
+  <rect x="355" y="189" width="124" height="15" rx="3" fill="url(#barGrad)"/>
+  <text x="487" y="201" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">1.80 GB (44.0 t/s)</text>
 
-  <!-- 5. llama-guard3:1b (1.60 GB) -->
-  <text x="36" y="233" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">llama-guard3:1b</text>
-  <text x="180" y="233" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Security &amp; PII Guard (3m)</text>
-  <rect x="345" y="221" width="114" height="15" rx="3" fill="url(#barGrad)"/>
-  <text x="467" y="233" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">1.60 GB</text>
+  <!-- 5. qwen2.5-coder:3b -->
+  <text x="36" y="233" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">qwen2.5-coder:3b</text>
+  <text x="180" y="233" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Tests, SQL &amp; Format (3m)</text>
+  <rect x="355" y="221" width="131" height="15" rx="3" fill="url(#barGrad)"/>
+  <text x="494" y="233" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">1.90 GB (38.6 t/s)</text>
 
-  <!-- 6. granite3-dense:2b (1.60 GB) -->
-  <text x="36" y="265" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">granite3-dense:2b</text>
-  <text x="180" y="265" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">RAG Reasoning (3m)</text>
-  <rect x="345" y="253" width="114" height="15" rx="3" fill="url(#barGrad)"/>
-  <text x="467" y="265" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">1.60 GB</text>
+  <!-- 6. hermes3:3b -->
+  <text x="36" y="265" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">hermes3:3b</text>
+  <text x="180" y="265" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Destilação Epistêmica (3m)</text>
+  <rect x="355" y="253" width="138" height="15" rx="3" fill="url(#barGrad)"/>
+  <text x="501" y="265" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">2.00 GB</text>
 
-  <!-- 7. smollm2:1.7b (1.80 GB) -->
-  <text x="36" y="297" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">smollm2:1.7b</text>
-  <text x="180" y="297" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">ASD-STE100 Refiner (3m)</text>
-  <rect x="345" y="285" width="128" height="15" rx="3" fill="url(#barGrad)"/>
-  <text x="481" y="297" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">1.80 GB (44.0 t/s)</text>
+  <!-- 7. phi4-mini:3.8b -->
+  <text x="36" y="297" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">phi4-mini:3.8b</text>
+  <text x="180" y="297" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Lógica Formal &amp; TIR (3m)</text>
+  <rect x="355" y="285" width="172" height="15" rx="3" fill="url(#barGrad)"/>
+  <text x="535" y="297" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">2.50 GB</text>
 
-  <!-- 8. qwen2.5-coder:3b (1.90 GB) -->
-  <text x="36" y="329" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">qwen2.5-coder:3b</text>
-  <text x="180" y="329" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Tests, SQL &amp; Format (3m)</text>
-  <rect x="345" y="317" width="135" height="15" rx="3" fill="url(#barGrad)"/>
-  <text x="488" y="329" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">1.90 GB (38.6 t/s)</text>
+  <!-- 8. qwen2.5-coder:7b -->
+  <text x="36" y="329" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">qwen2.5-coder:7b</text>
+  <text x="180" y="329" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Builder Elite (Fixo -1)</text>
+  <rect x="355" y="317" width="305" height="15" rx="3" fill="url(#highlightGrad)"/>
+  <text x="668" y="329" fill="#a7f3d0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">4.43 GB (17.7 t/s)</text>
 
-  <!-- 9. hermes3:3b (2.00 GB) -->
-  <text x="36" y="361" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">hermes3:3b</text>
-  <text x="180" y="361" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Destilação Epistêmica (3m)</text>
-  <rect x="345" y="349" width="142" height="15" rx="3" fill="url(#barGrad)"/>
-  <text x="495" y="361" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">2.00 GB</text>
+  <!-- 9. qwen3:8b -->
+  <text x="36" y="361" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">qwen3:8b</text>
+  <text x="180" y="361" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Coding &amp; Tool Reasoning (3m)</text>
+  <rect x="355" y="349" width="325" height="15" rx="3" fill="url(#amberGrad)"/>
+  <text x="688" y="361" fill="#fca5a5" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">5.20 GB (Evicção LRU)</text>
 
-  <!-- 10. qwen2.5-coder:7b (4.43 GB) -->
-  <text x="36" y="393" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">qwen2.5-coder:7b</text>
-  <text x="180" y="393" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Builder Elite (Fixo -1)</text>
-  <rect x="345" y="381" width="310" height="15" rx="3" fill="url(#highlightGrad)"/>
-  <text x="663" y="393" fill="#a7f3d0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">4.43 GB (17.7 t/s)</text>
-
-  <!-- 11. deepseek-r1:7b (4.70 GB) -->
-  <text x="36" y="425" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500">deepseek-r1:7b</text>
-  <text x="180" y="425" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Reasoning Pesado (3m)</text>
-  <rect x="345" y="413" width="328" height="15" rx="3" fill="url(#amberGrad)"/>
-  <text x="688" y="425" fill="#fca5a5" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">4.70 GB (Evicção LRU)</text>
-
-  <!-- Footer Info Box -->
-  <g transform="translate(36, 475)">
+  <g transform="translate(36, 415)">
     <rect width="808" height="74" rx="8" fill="#21262d" stroke="#30363d"/>
     <text x="20" y="24" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">
-      🟢 Governança M4 (16 GB RAM · 14 Gi SSD Livre · 15 Tools MCP · 9 Skills A2A):
+      🟢 Eficiência M4 (16 GB RAM · 15 Gi SSD Livre · 15 Tools MCP [-23% schema] · 9 Skills A2A):
     </text>
     <text x="20" y="44" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">
       • <tspan fill="#4ade80" font-weight="600">Tríade Fixa (-1):</tspan> Qwen 7B (4.43 GB) + DeepSeek 1.5B (0.95 GB) + Nomic (0.31 GB) = <tspan fill="#38bdf8" font-weight="700">~5.69 GB VRAM</tspan>
     </text>
     <text x="20" y="62" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">
-      • <tspan fill="#fbbf24" font-weight="600">Limite 7B:</tspan> Qwen 7B + DeepSeek 7B (9.4 GB) excede 8.5 GB — TTL curto de <tspan fill="#38bdf8" font-weight="700">3m</tspan> impede swap de disco.
+      • <tspan fill="#fbbf24" font-weight="600">Caminhos Rápidos:</tspan> SemanticPromptCache (&lt;1 ms) · SMT Short-Circuit (&lt;1 ms) · AST (-82.2%) · STE-100 (-46.0%)
     </text>
   </g>
 </svg>

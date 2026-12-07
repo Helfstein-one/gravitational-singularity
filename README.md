@@ -75,7 +75,7 @@ Nível 1 (Conceitos) ──> Nível 2 (Patterns) ──> Nível 3 (Arquitetura) 
 Em máquinas com 16 GB de RAM, o sistema operacional e aplicativos ocupam 6-8 GB. O **`DynamicAgentGovernor`** assegura um **teto rígido de 8.5 GB de VRAM**, mantendo mais de **7.5 GB livres** e impedindo swap de disco a todo custo.
 
 * **Tríade Ativa Fixa (`keep_alive: -1`):** `deepseek-r1:1.5b` (~0.95 GB) + `qwen2.5-coder:7b` (4.43 GB) + `nomic-embed-text` (0.31 GB) = **~5.7 GB VRAM**.
-* **Modelos Sob Demanda (`keep_alive: 3m`):** `smollm2:1.7b`, `qwen2.5-coder:3b`, `hermes3:3b`, `granite3-dense:2b`, `llama3.2:1b`, `qwen2-math:1.5b`, `llama-guard3:1b` e `deepseek-r1:7b` carregam sob demanda e expiram após 3 minutos para preservar os 16 GB de RAM (veja [**Limites da Plataforma**](docs/platform_limits.md)).
+* **Modelos Sob Demanda (`keep_alive: 3m`):** `qwen3:8b`, `phi4-mini:3.8b`, `smollm2:1.7b`, `qwen2.5-coder:3b`, `hermes3:3b` e `llama-guard3:1b` carregam sob demanda e expiram após 3 minutos para preservar os 16 GB de RAM e **15 Gi livres** em SSD (veja [**Limites da Plataforma**](docs/platform_limits.md)).
 * **Velocidades Medidas ao Vivo (Mac M4):**
   - `deepseek-r1:1.5b`: **73.38 tokens/s** (TTFT: 127.92 ms).
   - `smollm2:1.7b`: **44.03 tokens/s** (TTFT: 53.86 ms).

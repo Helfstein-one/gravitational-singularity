@@ -22,6 +22,8 @@ Measured via `scripts/benchmark_live_ollama.py` on local hardware:
 | :--- | :--- | :---: | :---: |
 | **System 0 AST Compression** | `compress_ast` on `adversarial_reflector.py` | **82.2% reduction** (`6,262 -> 1,082 chars`) | Eliminates full-file prefill |
 | **ASD-STE100 Prompt Refiner** | `refine_prompt_ste100` (`smollm2:1.7b`) | **46.0% reduction** (`0.25 -> 1.0` compliance) | Cuts input tokens & retries |
+| **MCP Schema Pruning (STE-100)** | `TOOLS` in `mcp_adapter.py` | **23.0% reduction** (`6,551 -> 5,043 chars`) | Saves ~377 fixed tokens/turn |
+| **L0 Semantic Cache + SMT Gate** | `SemanticPromptCache` + `SmtFormalVerificationGate` | **`<1 ms` bypass** on cache/SMT hits | Skips redundant local inference |
 | **Deterministic TIR Math** | `SafeMathAstEvaluator` + `deepseek-r1:1.5b` | **0% arithmetic hallucination** (`<1 ms` pure AST) | $0.00 |
 | **Local Security Guard** | Regex + `llama-guard3:1b` | Verified `safe` / secret interception | $0.00 |
 | **Terminal Output Slicing** | `scripts/test-slicer` & RTK | **>90%** (<80 tokens retained) | Suppresses build/test logs |
@@ -30,7 +32,7 @@ Measured via `scripts/benchmark_live_ollama.py` on local hardware:
 
 ## 3. Test Suite, Protocols & Architecture Integrity
 
-- **Total Automated Unit, Integration & E2E Tests**: **186 tests** passing (`pytest -q`).
-- **Architecture Reachability**: **90/90 modules reachable**, 0 isolated modules (`scripts/reachability.py`).
+- **Total Automated Unit, Integration & E2E Tests**: **190 tests** passing (`pytest -q`).
+- **Architecture Reachability**: **92/92 modules reachable**, 0 isolated modules (`scripts/reachability.py`).
 - **Protocols**: **15 MCP tools** (`src/adapters/inbound/mcp_adapter.py`) + **9 A2A skills** (`src/adapters/inbound/a2a_adapter.py`).
 - **Hardware Limits**: See [`docs/platform_limits.md`](platform_limits.md) for M4 16 GB VRAM cap (8.5 GB) and runtime constraints.
