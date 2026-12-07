@@ -5,7 +5,7 @@
   ### Fábrica Local de Tokens & Otimizador Cognitivo Híbrido para Apple Silicon (Mac M4 16GB)
 
   [![Status](https://img.shields.io/badge/Status-Active%20Production-22c55e?style=for-the-badge)](#)
-  [![Tests](https://img.shields.io/badge/Tests-186%20Passed-38bdf8?style=for-the-badge)](#)
+  [![Tests](https://img.shields.io/badge/Tests-189%20Passed-38bdf8?style=for-the-badge)](#)
   [![Architecture](https://img.shields.io/badge/Architecture-Hexagonal%20Zero--Cloud-8b5cf6?style=for-the-badge)](#)
   [![Hardware](https://img.shields.io/badge/Hardware-Apple%20Silicon%20%7C%20CPU%20Stdlib-f59e0b?style=for-the-badge)](#)
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
@@ -116,10 +116,13 @@ O setup é totalmente automatizado e idempotente:
 # Setup em 1 comando (cria .venv, instala dependências e executa diagnóstico)
 ./start-here.sh
 
+# Auto-configurar MCP portátil e perfil de modelos por RAM (8GB / 16GB / 32GB+)
+singularity init --client print --ram auto
+
 # Validar saúde do chassi e hardware
 singularity doctor
 
-# Iniciar servidor MCP Universal (para Antigravity, Cursor e Claude Desktop)
+# Iniciar servidor MCP Unificado (15 tools para Antigravity, Cursor, Claude e VS Code)
 singularity mcp
 
 # Iniciar servidor A2A (Google Agent2Agent HTTP + JSON-RPC na porta 8766)
@@ -167,7 +170,7 @@ O servidor [a2a_adapter.py](src/adapters/inbound/a2a_adapter.py) expõe o Consel
 
 ## 📊 Veredito de Qualidade & CI/CD em Produção
 
-* **Status da Suíte:** **186 testes aprovados** (`pytest -q`).
-* **Grafo de Arquitetura:** **90/90 módulos rastreados** e alcançáveis (`scripts/reachability.py`).
+* **Status da Suíte:** **189 testes aprovados** (`pytest -q`).
+* **Grafo de Arquitetura:** **91/91 módulos rastreados** e alcançáveis (`scripts/reachability.py`).
 * **Linter & Qualidade:** **Zero erros ou alertas** (`ruff check src scripts tests`).
 * **CI/CD Paralelo:** 29 jobs executados em paralelo com path-filtering e caching de dependências no GitHub Actions.

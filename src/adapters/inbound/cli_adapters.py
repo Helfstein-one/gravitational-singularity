@@ -21,6 +21,7 @@ from src.application.swarm_orchestrator import SwarmOrchestrator
 from src.adapters.inbound.universal_mcp_server import UniversalMCPServer
 from src.adapters.outbound.grammar_decoding_adapter import GrammarDecodingAdapter
 from src.adapters.outbound.opentelemetry_exporter import OpenTelemetryExporter
+from src.domain.paths import get_singularity_path
 
 
 def get_holistic_orchestrator():
@@ -79,7 +80,7 @@ def run_code_rag_cli() -> None:
 
 
 def run_session_distiller_cli() -> None:
-    output_path = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/.gemini/config/session_state.md")
+    output_path = sys.argv[1] if len(sys.argv) > 1 else get_singularity_path("session_state.md")
     llm = OllamaClientAdapter()
     repo = FileTranscriptRepository()
     fs = LocalFileSystemAdapter()

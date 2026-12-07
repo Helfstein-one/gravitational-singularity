@@ -23,6 +23,7 @@ from src.application.ste100_prompt_refiner import Ste100PromptRefiner
 from src.application.math_tir_solver import MathTirSolver
 from src.application.security_guardian_agent import SecurityGuardianAgent
 from src.application.test_and_sql_agents import SqlDataAgent, TestWriterAgent
+from src.domain.paths import get_singularity_path
 
 MODEL_MAP = {
     "reasoning": "deepseek-r1:1.5b",
@@ -499,7 +500,8 @@ class McpServer:
         return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method {method} not found"}}
 
     def _record_local_usage(self, model: str, tokens: int, was_success: bool = True, attempts: int = 1) -> None:
-        usage_file = os.path.expanduser("~/.gemini/config/local_models_usage.json")
+        usage_file = get_singularity_path("local_models_usage.json")
+        os.makedirs(os.path.dirname(usage_file), exist_ok=True)
         try:
             usage = {}
             if os.path.isfile(usage_file):

@@ -12,6 +12,7 @@ import sqlite3
 import time
 from dataclasses import dataclass
 from typing import Any, List, Optional
+from src.domain.paths import get_singularity_path
 
 
 @dataclass(frozen=True)
@@ -31,7 +32,7 @@ class SqliteKnowledgeGraphAdapter:
     """
 
     def __init__(self, db_path: Optional[str] = None) -> None:
-        self.db_path = db_path or os.path.expanduser("~/.gemini/config/cache/knowledge_graph.sqlite")
+        self.db_path = db_path or get_singularity_path("cache", "knowledge_graph.sqlite")
         os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
         self._init_db()
 

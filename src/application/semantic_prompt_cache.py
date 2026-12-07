@@ -13,6 +13,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 from src.adapters.outbound.accelerate_vector_adapter import AccelerateVectorAdapter
+from src.domain.paths import get_singularity_path
 
 
 @dataclass(frozen=True)
@@ -35,7 +36,7 @@ class SemanticPromptCache:
         db_path: Optional[str] = None,
         similarity_threshold: float = 0.98,
     ) -> None:
-        self.db_path = db_path or os.path.expanduser("~/.gemini/config/cache/semantic_cache.db")
+        self.db_path = db_path or get_singularity_path("cache", "semantic_cache.db")
         os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
         self.threshold = similarity_threshold
         self.accelerate = AccelerateVectorAdapter()

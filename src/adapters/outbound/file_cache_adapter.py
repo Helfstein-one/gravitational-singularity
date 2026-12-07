@@ -9,13 +9,14 @@ import json
 import os
 from src.ports.outbound.vector_store_port import IVectorStore
 from src.domain.entities import CodeChunk
+from src.domain.paths import get_singularity_path
 
 
 class JsonFileCacheAdapter(IVectorStore):
     """Stores and retrieves precomputed embeddings based on content hashes."""
 
     def __init__(self, cache_dir: str | None = None):
-        self.cache_dir = cache_dir or os.path.expanduser("~/.gemini/config/cache/code_rag")
+        self.cache_dir = cache_dir or get_singularity_path("cache", "code_rag")
         os.makedirs(self.cache_dir, exist_ok=True)
 
     def _get_cache_path(self, repo_key: str) -> str:

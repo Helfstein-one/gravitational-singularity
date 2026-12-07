@@ -8,9 +8,9 @@ import json
 import os
 import sys
 
-# Priority 1: Check standard repository path
-REPO_PATH = "/Users/mauriciohelfstein/dev/gravitational-singularity"
-if os.path.isdir(os.path.join(REPO_PATH, "src")) and REPO_PATH not in sys.path:
+# Priority 1: Optional explicit environment override
+REPO_PATH = os.environ.get("SINGULARITY_REPO_PATH", "")
+if REPO_PATH and os.path.isdir(os.path.join(REPO_PATH, "src")) and REPO_PATH not in sys.path:
     sys.path.insert(0, REPO_PATH)
 
 # Priority 2: Check relative parent directory

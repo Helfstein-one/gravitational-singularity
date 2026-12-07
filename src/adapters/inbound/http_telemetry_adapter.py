@@ -25,8 +25,10 @@ from src.application.inference_optimizer import InferenceOptimizer
 from src.application.telemetry_aggregator import TelemetryAggregator
 
 PORT = 7890
-PID_FILE = os.path.expanduser("~/.gemini/config/token_tracker.pid")
-LOG_FILE = os.path.expanduser("~/.gemini/config/token_tracker.log")
+from src.domain.paths import get_singularity_path
+
+PID_FILE = get_singularity_path("token_tracker.pid")
+LOG_FILE = get_singularity_path("token_tracker.log")
 
 
 class TelemetryHandler(BaseHTTPRequestHandler):

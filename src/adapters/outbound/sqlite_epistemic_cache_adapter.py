@@ -20,6 +20,7 @@ from src.domain.value_objects import (
     MerkleNodeType,
 )
 from src.ports.outbound.epistemic_cache_port import IEpistemicCache
+from src.domain.paths import get_singularity_path
 
 
 class SqliteEpistemicCacheAdapter(IEpistemicCache):
@@ -34,7 +35,7 @@ class SqliteEpistemicCacheAdapter(IEpistemicCache):
         db_path: str | None = None,
         l1_max_size: int = 500,
     ) -> None:
-        self.db_path = db_path or os.path.expanduser("~/.gemini/config/cache/epistemic.db")
+        self.db_path = db_path or get_singularity_path("cache", "epistemic.db")
         os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
         self.l1_max_size = l1_max_size
         self._l1_cache: collections.OrderedDict[str, CacheEntry] = collections.OrderedDict()

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import mmap
 import os
+from src.domain.paths import get_singularity_path
 import struct
 import time
 from typing import Optional, Tuple
@@ -33,7 +34,7 @@ class PromptCacheAdapter:
     HEADER_SIZE = struct.calcsize(HEADER_FORMAT)
 
     def __init__(self, cache_dir: str | None = None) -> None:
-        self.cache_dir = cache_dir or os.path.expanduser("~/.gemini/config/cache/prompt_cache")
+        self.cache_dir = cache_dir or get_singularity_path("cache", "prompt_cache")
         os.makedirs(self.cache_dir, exist_ok=True)
 
     def _get_cache_path(self, cache_key: str) -> str:
