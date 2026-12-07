@@ -11,6 +11,9 @@ from src.application.ste100_prompt_refiner import Ste100PromptRefiner
 from src.application.swarm_orchestrator import SwarmAgentTask, SwarmOrchestrator
 from src.application.test_and_sql_agents import SqlDataAgent, TestWriterAgent
 from src.adapters.outbound.python_ast_adapter import MultiLanguageAstAdapter
+from src.adapters.outbound.mlx_adapter import MlxClientAdapter
+from src.application.adversarial_reflector import AdversarialReflector
+from src.application.dynamic_agent_governor import DynamicAgentGovernor
 
 
 class _FakeLLM:
@@ -151,3 +154,24 @@ class TestA2AAndImprovements(unittest.TestCase):
         s_res = sql_ag.query("Count users", "CREATE TABLE users (id INT);")
         self.assertTrue(s_res.is_read_only)
         self.assertIn("SELECT count(*)", s_res.sql)
+
+    def test_smt_short_circuit_mlx_fallback_and_governor_sync(self):
+        calls = []
+
+        class _TrackingLLM(_FakeLLM):
+            def generate(self, prompt: str, model: str, system_prompt: str | None = None, **kwargs) -> str:
+                calls.append(model)
+                return "```python\ndef safe_div(a):\n    return a / 1\n```"
+
+        reflector = AdversarialReflector(_TrackingLLM(), MultiLanguageAstAdapter())
+        res = reflector.reflect_and_refine("divide", "def bad(a):\n    return a / 0\n", "python")
+        self.assertTrue(res.was_refined)
+        self.assertEqual(res.critique.flaw_category, "smt_invariant_violation")
+        self.assertEqual(calls, ["qwen2.5-coder:7b"])  # Skeptic skipped via SMT short-circuit
+
+        mlx = MlxClientAdapter(fallback_client=_FakeLLM())
+        self.assertEqual(mlx.generate("hi", "deepseek-r1:1.5b"), "ok:deepseek-r1:1.5b")
+
+        gov = DynamicAgentGovernor(8.5)
+        gov.sync_from_resident_vram({"qwen3:8b": 5.2, "nomic-embed-text:latest": 0.31})
+        self.assertAlmostEqual(gov.current_vram_allocated_gb, 5.51, places=2)

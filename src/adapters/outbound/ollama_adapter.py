@@ -5,6 +5,7 @@ Implements ILLMClient using Python standard library urllib.
 
 from __future__ import annotations
 import json
+import os
 import urllib.request
 import urllib.error
 from typing import Any
@@ -36,10 +37,12 @@ class OllamaClientAdapter(ILLMClient):
         grammar: str | None = None,
     ) -> str:
         keep_alive = self._resolve_keep_alive(model)
+        num_ctx = int(os.environ.get("SINGULARITY_NUM_CTX", "8192"))
         # Zero cold-swap for core triad (-1), short TTL ("3m") for secondary/heavy models
         options: dict[str, Any] = {
             "temperature": temperature,
             "keep_alive": keep_alive,
+            "num_ctx": num_ctx,
             "f16_kv": True,
         }
         if grammar:
@@ -111,6 +114,20 @@ class OllamaClientAdapter(ILLMClient):
                 return models
         except Exception:
             return []
+
+    def get_resident_vram(self) -> dict[str, float]:
+        """Queries Ollama /api/ps to return actually resident models and VRAM in GB."""
+        try:
+            req = urllib.request.Request(f"{self.base_url}/api/ps")
+            with urllib.request.urlopen(req, timeout=2) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                return {
+                    m.get("name", ""): round(m.get("size_vram", 0) / (1024**3), 2)
+                    for m in data.get("models", [])
+                    if m.get("name")
+                }
+        except Exception:
+            return {}
 
     def lock_models_in_vram(self, models: list[str]) -> dict[str, bool]:
         """Locks model weights in Apple Silicon Metal VRAM with keep_alive: -1, preventing macOS paging."""

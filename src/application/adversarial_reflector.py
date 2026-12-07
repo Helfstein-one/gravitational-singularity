@@ -9,13 +9,16 @@ Zero external dependencies (Python standard library only).
 from __future__ import annotations
 import json
 import re
+import textwrap
 import time
+from typing import Optional
 
 from src.domain.value_objects import (
     ReflectionCritique,
     ReflectionResult,
     AdversarialMetrics,
 )
+from src.application.smt_formal_verification_gate import SmtFormalVerificationGate
 from src.ports.inbound.adversarial_reflector_port import IAdversarialReflector
 from src.ports.outbound.llm_client_port import ILLMClient
 from src.ports.outbound.ast_parser_port import IAstParser
@@ -32,11 +35,13 @@ class AdversarialReflector(IAdversarialReflector):
         ast_parser: IAstParser,
         builder_model: str = "qwen2.5-coder:7b",
         skeptic_model: str = "deepseek-r1:1.5b",
+        smt_gate: Optional[SmtFormalVerificationGate] = None,
     ) -> None:
         self.llm_client = llm_client
         self.ast_parser = ast_parser
         self.builder_model = builder_model
         self.skeptic_model = skeptic_model
+        self.smt_gate = smt_gate or SmtFormalVerificationGate()
 
         self._total_reflection_cycles: int = 0
         self._skeptic_flaws_intercepted: int = 0
@@ -90,24 +95,38 @@ class AdversarialReflector(IAdversarialReflector):
         t0 = time.perf_counter()
         self._total_reflection_cycles += 1
 
-        # Turn 1: Skeptic Audits Code
-        skeptic_prompt = (
-            f"You are the Skeptic Auditor (deepseek-r1). Audit this {language} implementation:\n"
-            f"Task: {task_instruction}\n\n"
-            f"Code to Audit:\n{initial_code}\n\n"
-            "Analyze for edge cases, null pointers, off-by-one errors, infinite loops, or broken contracts.\n"
-            "Return JSON format:\n"
-            '{"has_flaws": boolean, "flaw_category": "logic_bug|boundary_value|syntax|none", "critique": "concise description"}'
-        )
+        # Turn 0: Deterministic SMT invariant short-circuit (<1ms, $0.00, skips Skeptic LLM)
+        critique: Optional[ReflectionCritique] = None
+        if language.lower() == "python":
+            smt_res = self.smt_gate.verify_code(textwrap.dedent(initial_code))
+            semantic_violations = [v for v in smt_res.violations if not v.startswith("Syntax Error:")]
+            if semantic_violations:
+                critique = ReflectionCritique(
+                    has_flaws=True,
+                    flaw_category="smt_invariant_violation",
+                    critique_details="; ".join(semantic_violations[:3]),
+                    confidence_score=1.0,
+                )
 
-        skeptic_raw = self.llm_client.generate(
-            prompt=skeptic_prompt,
-            model=self.skeptic_model,
-            system_prompt="You are a rigorous code auditor. Output JSON.",
-            temperature=0.0,
-            response_format="json",
-        )
-        critique = self._parse_critique_json(skeptic_raw)
+        # Turn 1: Skeptic Audits Code (only if deterministic gate found no flaws)
+        if critique is None:
+            skeptic_prompt = (
+                f"You are the Skeptic Auditor (deepseek-r1). Audit this {language} implementation:\n"
+                f"Task: {task_instruction}\n\n"
+                f"Code to Audit:\n{initial_code}\n\n"
+                "Analyze for edge cases, null pointers, off-by-one errors, infinite loops, or broken contracts.\n"
+                "Return JSON format:\n"
+                '{"has_flaws": boolean, "flaw_category": "logic_bug|boundary_value|syntax|none", "critique": "concise description"}'
+            )
+
+            skeptic_raw = self.llm_client.generate(
+                prompt=skeptic_prompt,
+                model=self.skeptic_model,
+                system_prompt="You are a rigorous code auditor. Output JSON.",
+                temperature=0.0,
+                response_format="json",
+            )
+            critique = self._parse_critique_json(skeptic_raw)
 
         final_code = initial_code
         was_refined = False

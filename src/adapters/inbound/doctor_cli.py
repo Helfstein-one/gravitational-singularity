@@ -120,12 +120,13 @@ def run_doctor(args: argparse.Namespace) -> int:
         "nomic-embed-text:latest",
         "qwen2.5-coder:3b",
         "qwen2.5-coder:7b",
+        "qwen3:8b",
+        "phi4-mini:3.8b",
         "hermes3:3b",
         "deepseek-r1:1.5b",
         "deepseek-r1:7b",
         "smollm2:1.7b",
-        "granite3-dense:2b",
-        "llama3.2:1b",
+        "llama-guard3:1b",
     ]
     missing_models = [m for m in recommended_models if m not in info["ollama_models"] and m.split(":")[0] not in [im.split(":")[0] for im in info["ollama_models"]]]
 
@@ -183,17 +184,16 @@ def build_init_bundle(ram_gb: int) -> dict[str, Any]:
     else:
         profile = "full-32gb"
         models = [
+            "qwen3:8b",
             "qwen2.5-coder:7b",
             "deepseek-r1:7b",
+            "phi4-mini:3.8b",
             "deepseek-r1:1.5b",
             "nomic-embed-text:latest",
             "qwen2.5-coder:3b",
             "smollm2:1.7b",
             "hermes3:3b",
             "llama-guard3:1b",
-            "qwen2-math:1.5b",
-            "granite3-dense:2b",
-            "llama3.2:1b",
         ]
 
     singularity_bin = shutil.which("singularity")

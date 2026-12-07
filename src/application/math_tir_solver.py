@@ -111,7 +111,7 @@ class MathTirSolver:
         self,
         llm_client: Optional[ILLMClient] = None,
         math_model: str = "deepseek-r1:1.5b",
-        fallback_model: str = "qwen2-math:1.5b",
+        fallback_model: str = "phi4-mini:3.8b",
     ) -> None:
         self.llm_client = llm_client
         self.math_model = math_model

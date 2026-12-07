@@ -9,6 +9,7 @@ import os
 import sys
 from typing import Any
 from src.adapters.outbound.ollama_adapter import OllamaClientAdapter
+from src.adapters.outbound.mlx_adapter import MlxClientAdapter
 from src.adapters.outbound.python_ast_adapter import MultiLanguageAstAdapter
 from src.adapters.outbound.file_system_adapter import LocalFileSystemAdapter
 from src.adapters.outbound.file_cache_adapter import JsonFileCacheAdapter
@@ -23,17 +24,20 @@ from src.application.ste100_prompt_refiner import Ste100PromptRefiner
 from src.application.math_tir_solver import MathTirSolver
 from src.application.security_guardian_agent import SecurityGuardianAgent
 from src.application.test_and_sql_agents import SqlDataAgent, TestWriterAgent
+from src.application.semantic_prompt_cache import SemanticPromptCache
+from src.application.hybrid_search_rrf import HybridSearchRRFEngine
 from src.domain.paths import get_singularity_path
 
 MODEL_MAP = {
     "reasoning": "deepseek-r1:1.5b",
     "reasoning_7b": "deepseek-r1:7b",
+    "logic": "phi4-mini:3.8b",
     "coding": "qwen2.5-coder:3b",
     "coding_7b": "qwen2.5-coder:7b",
+    "coding_8b": "qwen3:8b",
     "agentic": "hermes3:3b",
-    "rag_reasoning": "granite3-dense:2b",
+    "guard": "llama-guard3:1b",
     "micro": "smollm2:1.7b",
-    "general": "llama3.2:1b"
 }
 
 TOOLS = [
@@ -221,7 +225,9 @@ class McpServer:
     """Handles Stdio JSON-RPC 2.0 messages for MCP protocol."""
 
     def __init__(self):
-        self.llm = OllamaClientAdapter()
+        ollama = OllamaClientAdapter()
+        self.llm = MlxClientAdapter(fallback_client=ollama) if os.environ.get("SINGULARITY_BACKEND") == "mlx" else ollama
+        self._ollama = ollama
         self.parser = MultiLanguageAstAdapter()
         self.fs = LocalFileSystemAdapter()
         self.cache = JsonFileCacheAdapter()
@@ -237,6 +243,8 @@ class McpServer:
         self.security_guardian = SecurityGuardianAgent(llm_client=self.llm)
         self.test_writer = TestWriterAgent(llm_client=self.llm, ast_parser=self.parser)
         self.sql_agent = SqlDataAgent(llm_client=self.llm)
+        self.prompt_cache = SemanticPromptCache()
+        self.rrf = HybridSearchRRFEngine()
 
     def handle_request(self, req: dict[str, Any]) -> dict[str, Any] | None:
         method = req.get("method")
@@ -271,7 +279,12 @@ class McpServer:
                 prompt = args.get("prompt", "")
                 model = args.get("model", MODEL_MAP["reasoning"])
                 system = args.get("system", "")
+                cache_key = f"{model}::{system}::{prompt}"
+                hit = self.prompt_cache.lookup(cache_key)
+                if hit.is_hit and "output" in hit.template_patch:
+                    return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": hit.template_patch["output"]}]}}
                 output = self.llm.generate(prompt=prompt, model=model, system_prompt=system)
+                self.prompt_cache.store(cache_key, {"output": output}, tokens_saved=max(1, len(output) // 4))
                 self._record_local_usage(model=model, tokens=max(1, (len(prompt) + len(output)) // 4))
                 return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": output}]}}
 
@@ -298,13 +311,25 @@ class McpServer:
                 dir_path = args.get("dir_path", ".")
                 top_k = args.get("top_k", 4)
                 chunks = self.retriever.index_directory(dir_path)
-                results = self.retriever.search(query, chunks, top_k=top_k)
-                lines = [f"Found {len(results)} relevant code blocks for: '{query}':"]
-                for i, (c, score) in enumerate(results, 1):
-                    lines.append(f"\n[{i}] {c.file_path} (Lines {c.start_line}-{c.end_line}) | Type: {c.node_type} {c.name} | Score: {score:.3f}")
+                vec_results = self.retriever.search(query, chunks, top_k=max(top_k * 2, 8))
+                chunk_map = {}
+                vec_ids = []
+                for idx_c, (c, _) in enumerate(vec_results):
+                    cid = f"{c.file_path}:{c.start_line}-{c.end_line}:{c.name}"
+                    chunk_map[cid] = c
+                    vec_ids.append(cid)
+                    self.rrf.index_document(cid, f"{c.name}\n{c.code}")
+                lex_ids = [doc_id for doc_id, _ in self.rrf._lexical_search(query)]
+                fused = self.rrf.fuse_rankings(vec_ids, lex_ids, top_k=top_k)
+                lines = [f"Found {len(fused)} relevant code blocks (Hybrid RRF) for: '{query}':"]
+                for i, r in enumerate(fused, 1):
+                    c = chunk_map.get(r.document_id)
+                    if not c:
+                        continue
+                    lines.append(f"\n[{i}] {c.file_path} (Lines {c.start_line}-{c.end_line}) | Type: {c.node_type} {c.name} | RRF: {r.rrf_score:.4f}")
                     lines.append(f"```\n{c.code[:400]}...\n```")
                 text_out = "\n".join(lines)
-                self._record_local_usage(model="nomic-embed-text:latest", tokens=max(1, len(query) // 4 + len(results) * 64))
+                self._record_local_usage(model="nomic-embed-text:latest", tokens=max(1, len(query) // 4 + len(fused) * 64))
                 return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": text_out}]}}
 
             if name == "local_distill_session":
@@ -381,6 +406,7 @@ class McpServer:
                 return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}}
 
             if name == "get_vram_status":
+                self.governor.sync_from_resident_vram(self._ollama.get_resident_vram())
                 status = self.governor.get_vram_status()
                 status["active_models"] = self.governor.get_active_models()
                 return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": json.dumps(status, indent=2)}]}}

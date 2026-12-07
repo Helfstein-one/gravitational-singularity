@@ -11,13 +11,12 @@ class DynamicAgentGovernor(IAgentGovernor):
     DEFAULT_MODEL_WEIGHTS_GB = {
         "smollm2:1.7b": 1.0,
         "deepseek-r1:1.5b": 1.1,
-        "qwen2-math:1.5b": 1.0,
-        "llama-guard3:1b": 1.0,
-        "llama3.2:1b": 1.3,
-        "granite3-dense:2b": 1.6,
+        "phi4-mini:3.8b": 2.5,
+        "llama-guard3:1b": 1.6,
         "qwen2.5-coder:3b": 1.9,
         "hermes3:3b": 2.0,
         "qwen2.5-coder:7b": 4.5,
+        "qwen3:8b": 5.2,
         "deepseek-r1:7b": 4.7,
         "nomic-embed-text": 0.35,
     }
@@ -64,3 +63,12 @@ class DynamicAgentGovernor(IAgentGovernor):
 
     def get_active_models(self) -> List[str]:
         return list(self._active_models.keys())
+
+    def sync_from_resident_vram(self, resident_map: Dict[str, float]) -> None:
+        """Synchronizes active VRAM ledger with real /api/ps state from Ollama."""
+        now = time.time()
+        self._active_models.clear()
+        self._last_accessed.clear()
+        for model_name, vram_gb in resident_map.items():
+            self._active_models[model_name] = float(vram_gb) if vram_gb > 0 else self.DEFAULT_MODEL_WEIGHTS_GB.get(model_name, 2.0)
+            self._last_accessed[model_name] = now
