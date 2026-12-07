@@ -4,7 +4,6 @@ Inbound Adapter: CLI entrypoints for Code RAG and Session Distiller.
 
 from __future__ import annotations
 import sys
-import os
 from src.adapters.outbound.ollama_adapter import OllamaClientAdapter
 from src.adapters.outbound.python_ast_adapter import MultiLanguageAstAdapter
 from src.adapters.outbound.file_system_adapter import LocalFileSystemAdapter

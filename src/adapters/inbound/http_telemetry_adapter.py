@@ -23,9 +23,9 @@ from src.application.epistemic_memoizer import EpistemicMemoizer
 from src.application.predictive_pre_warmer import PredictivePreWarmer
 from src.application.inference_optimizer import InferenceOptimizer
 from src.application.telemetry_aggregator import TelemetryAggregator
+from src.domain.paths import get_singularity_path
 
 PORT = 7890
-from src.domain.paths import get_singularity_path
 
 PID_FILE = get_singularity_path("token_tracker.pid")
 LOG_FILE = get_singularity_path("token_tracker.log")
