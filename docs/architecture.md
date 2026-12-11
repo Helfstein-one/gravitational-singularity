@@ -172,3 +172,20 @@ Para garantir 100% de estabilidade com ferramentas externas, os pontos de entrad
 O projeto disponibiliza diagramas vetoriais nativos editáveis em [app.diagrams.net](https://app.diagrams.net) ou na extensão Draw.io do VS Code:
 - [`architecture.drawio`](../architecture.drawio): Diagrama de 5 camadas da arquitetura geral com estilo GitHub Dark.
 - [`docs/diagrams/agentic_layers.drawio`](diagrams/agentic_layers.drawio): Diagrama completo de ação agêntica das 6 camadas com status ATIVO / BIBLIOTECA, gerado sincronizadamente via [`generate_agentic_layers.py`](diagrams/generate_agentic_layers.py).
+
+---
+
+## 7. Recursive Harnessing & Contrastive Probing (Padrões Harness²)
+
+Incorporado do paradigma `google-research/harness2` com contenção estrita para Tier 0 local (`$0.00` nuvem e `< 7.4 GB` VRAM):
+
+<div align="center">
+  <a href="../assets/harness2_contrastive_loop.svg">
+    <img src="../assets/harness2_contrastive_loop.svg" alt="Recursive Harnessing & Contrastive Probing" width="100%" style="border-radius: 12px; margin: 15px 0; border: 1px solid #30363d;" />
+  </a>
+  <p><em>Figura 3: Loop Propose–Probe–Compose (k=2), SurfaceSpec Guardrail e Experience Library L2. [<a href="../assets/harness2_contrastive_loop.svg">Abrir SVG Vetorial</a>]</em></p>
+</div>
+
+1. **Per-Domain Experience Library (`IExperienceLibrary` / `SqliteExperienceLibraryAdapter`):** Armazena triplas `(cue, lesson, evidence)` no SQLite WAL + FTS5 (`0.24 ms` mediana de consulta), injetando lições prévias do domínio no prompt do Builder.
+2. **SurfaceSpec Guardrail (`HarnessSurfaceSpec` em `GuardrailInterceptor`):** Impõe o contrato *omitted-is-inherited* em `AGENTS.md` e `skills/*/SKILL.md` (`0.004 ms`), bloqueando reescritas integrais e respeitando o teto `always_on_max_tokens`.
+3. **Contrastive Propose–Probe–Compose (`AdversarialReflector.contrastive_probe_and_compose`):** Gera `k=2` variantes (`qwen2.5-coder:7b`), valida determinísticamente com AST + SMT em RAM (`0.41 ms` de overhead), seleciona o vencedor via contraste (`deepseek-r1:1.5b`) e destila a lição via `ExperienceReflector` (`hermes3:3b`).

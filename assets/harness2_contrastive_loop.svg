@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="420" rx="14" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="32" y="38" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700">
+    🔁 Recursive Harnessing &amp; Contrastive Probing (Tier 0 · $0.00 Cloud)
+  </text>
+  <text x="32" y="58" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
+    Propose-Probe-Compose (k=2) + SurfaceSpec Guardrail + Per-Domain Experience Library (SQLite WAL/FTS5)
+  </text>
+
+  <!-- Step 1: Experience Library -->
+  <rect x="32" y="90" width="180" height="110" rx="10" fill="#161b22" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="32" y="90" width="180" height="26" rx="10" fill="url(#amberGrad)"/>
+  <text x="122" y="108" text-anchor="middle" fill="#0d1117" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">1. Experience Library</text>
+  <text x="122" y="135" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="11">SQLite WAL + FTS5</text>
+  <text x="122" y="155" text-anchor="middle" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="11">(cue, lesson, evidence)</text>
+  <text x="122" y="182" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="11">0.24 ms lookup</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="212" y1="145" x2="254" y2="145" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: Propose k=2 -->
+  <rect x="258" y="90" width="185" height="110" rx="10" fill="#161b22" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="258" y="90" width="185" height="26" rx="10" fill="url(#cyanGrad)"/>
+  <text x="350" y="108" text-anchor="middle" fill="#0d1117" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">2. Propose (k=2)</text>
+  <text x="350" y="135" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="11">qwen2.5-coder:7b</text>
+  <text x="350" y="155" text-anchor="middle" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="11">Cand 1: Surgical Diff</text>
+  <text x="350" y="173" text-anchor="middle" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="11">Cand 2: Defensive Fix</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="443" y1="145" x2="485" y2="145" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: Probe -->
+  <rect x="489" y="90" width="185" height="110" rx="10" fill="#161b22" stroke="#818cf8" stroke-width="1.5"/>
+  <rect x="489" y="90" width="185" height="26" rx="10" fill="#818cf8"/>
+  <text x="581" y="108" text-anchor="middle" fill="#0d1117" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">3. Deterministic Probe</text>
+  <text x="581" y="135" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="11">AST + SMT Gate</text>
+  <text x="581" y="155" text-anchor="middle" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="11">Syntax + Invariants</text>
+  <text x="581" y="182" text-anchor="middle" fill="#a5b4fc" font-family="monospace" font-size="11">0.41 ms · 0 tokens</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="674" y1="145" x2="716" y2="145" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Step 4: Contrastive Compose -->
+  <rect x="720" y="90" width="168" height="110" rx="10" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="720" y="90" width="168" height="26" rx="10" fill="url(#greenGrad)"/>
+  <text x="804" y="108" text-anchor="middle" fill="#0d1117" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">4. Contrast Compose</text>
+  <text x="804" y="135" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="11">deepseek-r1:1.5b</text>
+  <text x="804" y="155" text-anchor="middle" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="11">Picks safer candidate</text>
+  <text x="804" y="182" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="11">$0.00 Cloud Cost</text>
+
+  <!-- Bottom Row: SurfaceSpec Guardrail & Experience Reflector -->
+  <rect x="32" y="255" width="411" height="125" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="52" y="282" fill="#38bdf8" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">
+    🛡️ Harness SurfaceSpec Guardrail (PreToolUse)
+  </text>
+  <text x="52" y="305" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="12">
+    • Protects AGENTS.md &amp; skills/*/SKILL.md (0.004 ms/check)
+  </text>
+  <text x="52" y="326" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="12">
+    • Enforces omitted-is-inherited (blocks full-file rewrites)
+  </text>
+  <text x="52" y="347" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="12">
+    • Enforces always_on_max_tokens cap (default: 1,500 tokens)
+  </text>
+
+  <rect x="489" y="255" width="399" height="125" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="509" y="282" fill="#fbbf24" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">
+    🧠 Experience Reflector (Harnessing-Level Recursion)
+  </text>
+  <text x="509" y="305" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="12">
+    • Triggered only on verified code improvements (hermes3:3b)
+  </text>
+  <text x="509" y="326" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="12">
+    • Distills &lt;60-word (cue, lesson, evidence) into SQLite
+  </text>
+  <text x="509" y="347" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="12">
+    • Peak VRAM &lt; 7.4 GB (within 8.5 GB Apple Silicon M4 cap)
+  </text>
+
+  <!-- Feedback Loop Arrow from Step 4 to Reflector to Library -->
+  <path d="M 804 200 L 804 248" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+  <path d="M 489 392 L 122 392 L 122 204" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+</svg>

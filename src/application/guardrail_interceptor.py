@@ -10,7 +10,7 @@ import shlex
 from typing import Any, Optional
 from src.ports.outbound.ast_parser_port import IAstParser
 from src.ports.outbound.file_system_port import IFileSystemGateway
-from src.domain.value_objects import SyntaxValidationResult
+from src.domain.value_objects import SyntaxValidationResult, HarnessSurfaceSpec
 from src.application.smt_formal_verification_gate import SmtFormalVerificationGate
 from src.adapters.outbound.incremental_ast_adapter import IncrementalAstAdapter
 
@@ -26,6 +26,7 @@ class GuardrailInterceptor:
         arbiter: Optional[Any] = None,
         smt_prover: Optional[SmtFormalVerificationGate] = None,
         incremental_parser: Optional[IncrementalAstAdapter] = None,
+        surface_spec: Optional[HarnessSurfaceSpec] = None,
     ):
         self.parser = parser
         self.fs = file_system
@@ -33,6 +34,7 @@ class GuardrailInterceptor:
         self.arbiter = arbiter
         self.smt_prover = smt_prover or SmtFormalVerificationGate()
         self.incremental_parser = incremental_parser or IncrementalAstAdapter()
+        self.surface_spec = surface_spec or HarnessSurfaceSpec()
 
     def evaluate(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:
         """Evaluates tool invocation and returns decision dictionary."""
@@ -164,6 +166,18 @@ class GuardrailInterceptor:
                         pass
 
             if simulated_content is not None:
+                surface_err = self._check_harness_surface(
+                    tool_name=tool_name,
+                    target_file=target_file,
+                    simulated_content=simulated_content,
+                    is_append=bool(args.get("Append")),
+                )
+                if surface_err:
+                    return {
+                        "decision": "deny",
+                        "reason": f"Event Horizon Harness Surface Gate: {surface_err}",
+                    }
+
                 ext = os.path.splitext(target_file)[1].lower()
                 lang = "python" if ext == ".py" else "javascript" if ext in [".js", ".mjs", ".cjs", ".ts", ".tsx"] else "json" if ext == ".json" else "unknown"
                 result: SyntaxValidationResult = self.parser.validate_syntax(simulated_content, lang)
@@ -218,6 +232,44 @@ class GuardrailInterceptor:
                         pass
 
         return {"decision": "allow"}
+
+    def _check_harness_surface(
+        self,
+        tool_name: str,
+        target_file: str,
+        simulated_content: str,
+        is_append: bool = False,
+    ) -> Optional[str]:
+        """Enforces Harness2-inspired SurfaceSpec caps and omitted-is-inherited surgical edits."""
+        if not target_file:
+            return None
+        norm = target_file.replace("\\", "/")
+        is_always_on = any(
+            norm == p or norm.endswith(f"/{p}") for p in self.surface_spec.always_on_paths
+        )
+        is_skill = "/skills/" in norm and norm.endswith("/SKILL.md")
+        if not (is_always_on or is_skill):
+            return None
+
+        if (
+            self.surface_spec.require_surgical_patch
+            and tool_name in ("write_to_file", "write_file")
+            and not is_append
+            and self.fs.exists(target_file)
+        ):
+            return (
+                f"Full rewrite of existing harness file '{os.path.basename(target_file)}' is blocked "
+                "(omitted-is-inherited). Use replace_file_content / edit_file for surgical diffs."
+            )
+
+        if is_always_on:
+            est_tokens = max(1, len(simulated_content) // 4)
+            if est_tokens > self.surface_spec.always_on_max_tokens:
+                return (
+                    f"Always-on file '{os.path.basename(target_file)}' exceeds token cap "
+                    f"({est_tokens} > {self.surface_spec.always_on_max_tokens} est. tokens)."
+                )
+        return None
 
     def _check_type_invariants(self, original_code: str, new_code: str) -> Optional[str]:
         """

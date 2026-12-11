@@ -24,6 +24,19 @@ class IAdversarialReflector(Protocol):
         """
         ...
 
+    def contrastive_probe_and_compose(
+        self,
+        task_instruction: str,
+        initial_code: str,
+        domain: str = "python",
+        language: str = "python",
+        k: int = 2,
+    ) -> ReflectionResult:
+        """
+        Executes a lightweight Harness2-style Propose-Probe-Compose cycle in Tier 0.
+        """
+        ...
+
     def get_metrics(self) -> AdversarialMetrics:
         """Returns aggregated telemetry metrics for adversarial reflections."""
         ...

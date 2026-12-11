@@ -17,9 +17,11 @@ from src.domain.value_objects import (
     ReflectionCritique,
     ReflectionResult,
     AdversarialMetrics,
+    ContrastiveProbeResult,
 )
 from src.application.smt_formal_verification_gate import SmtFormalVerificationGate
 from src.ports.inbound.adversarial_reflector_port import IAdversarialReflector
+from src.ports.outbound.experience_library_port import IExperienceLibrary
 from src.ports.outbound.llm_client_port import ILLMClient
 from src.ports.outbound.ast_parser_port import IAstParser
 
@@ -36,12 +38,14 @@ class AdversarialReflector(IAdversarialReflector):
         builder_model: str = "qwen2.5-coder:7b",
         skeptic_model: str = "deepseek-r1:1.5b",
         smt_gate: Optional[SmtFormalVerificationGate] = None,
+        experience_library: Optional[IExperienceLibrary] = None,
     ) -> None:
         self.llm_client = llm_client
         self.ast_parser = ast_parser
         self.builder_model = builder_model
         self.skeptic_model = skeptic_model
         self.smt_gate = smt_gate or SmtFormalVerificationGate()
+        self.experience_library = experience_library
 
         self._total_reflection_cycles: int = 0
         self._skeptic_flaws_intercepted: int = 0
@@ -169,6 +173,120 @@ class AdversarialReflector(IAdversarialReflector):
             was_refined=was_refined,
             syntax_valid=validation.is_valid,
             latency_ms=round(duration_ms, 2),
+        )
+
+    def contrastive_probe_and_compose(
+        self,
+        task_instruction: str,
+        initial_code: str,
+        domain: str = "python",
+        language: str = "python",
+        k: int = 2,
+    ) -> ReflectionResult:
+        """Propose k candidates -> deterministic AST/SMT probe -> contrastive compose."""
+        t0 = time.perf_counter()
+        self._total_reflection_cycles += 1
+        k_bounded = max(1, min(k, 2))
+
+        lessons_hint = ""
+        if self.experience_library is not None:
+            entries = self.experience_library.query_by_domain(domain, task_instruction, limit=3)
+            if entries:
+                lessons_hint = "\nPrior Domain Lessons:\n" + "\n".join(
+                    f"- When '{e.cue}': {e.lesson}" for e in entries
+                )
+
+        strategies = (
+            "minimal surgical fix preserving structure",
+            "defensive fix addressing edge cases and invariants",
+        )
+        probes: list[ContrastiveProbeResult] = []
+        for idx in range(k_bounded):
+            p_t0 = time.perf_counter()
+            prompt = (
+                f"Strategy: {strategies[idx]}\n"
+                f"Task: {task_instruction}{lessons_hint}\n\n"
+                f"Code:\n{initial_code}\n\n"
+                f"Output ONLY the fixed {language} code inside ```{language} ... ```."
+            )
+            raw = self.llm_client.generate(
+                prompt=prompt,
+                model=self.builder_model,
+                temperature=0.0 if idx == 0 else 0.2,
+            )
+            candidate_code = self._extract_code_block(raw, language)
+            syntax_res = self.ast_parser.validate_syntax(candidate_code, language)
+            smt_passed = True
+            violations: tuple[str, ...] = ()
+            if syntax_res.is_valid and language.lower() == "python":
+                smt_res = self.smt_gate.verify_code(textwrap.dedent(candidate_code))
+                violations = tuple(smt_res.violations)
+                smt_passed = smt_res.is_safe
+
+            probes.append(
+                ContrastiveProbeResult(
+                    candidate_id=f"cand_{idx + 1}",
+                    code=candidate_code,
+                    syntax_valid=syntax_res.is_valid,
+                    smt_passed=smt_passed,
+                    violations=violations,
+                    latency_ms=round((time.perf_counter() - p_t0) * 1000.0, 2),
+                )
+            )
+
+        passing = [p for p in probes if p.syntax_valid and p.smt_passed]
+        if not passing:
+            all_violations = [v for p in probes for v in p.violations]
+            return ReflectionResult(
+                original_code=initial_code,
+                final_code=initial_code,
+                critique=ReflectionCritique(
+                    has_flaws=True,
+                    flaw_category="contrastive_probe_failed",
+                    critique_details="; ".join(all_violations[:3]) or "All candidate probes failed validation.",
+                    confidence_score=1.0,
+                ),
+                was_refined=False,
+                syntax_valid=False,
+                latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
+            )
+
+        chosen = passing[0]
+        if len(passing) > 1:
+            contrast_prompt = (
+                f"Task: {task_instruction}\n"
+                f"Candidate 1 ({passing[0].candidate_id}):\n{passing[0].code}\n\n"
+                f"Candidate 2 ({passing[1].candidate_id}):\n{passing[1].code}\n\n"
+                'Pick the safer, cleaner candidate. Return JSON: {"winner": 1 | 2, "reason": "..."}'
+            )
+            choice_raw = self.llm_client.generate(
+                prompt=contrast_prompt,
+                model=self.skeptic_model,
+                system_prompt="You are a contrastive code judge. Output JSON.",
+                temperature=0.0,
+                response_format="json",
+            )
+            match = re.search(r'"winner"\s*:\s*([12])', choice_raw)
+            if match and match.group(1) == "2":
+                chosen = passing[1]
+
+        was_refined = chosen.code.strip() != initial_code.strip()
+        if was_refined:
+            self._successful_self_refinements += 1
+        self._zero_cloud_cost_saved_usd += 0.00225
+
+        return ReflectionResult(
+            original_code=initial_code,
+            final_code=chosen.code,
+            critique=ReflectionCritique(
+                has_flaws=False,
+                flaw_category="none",
+                critique_details=f"Selected {chosen.candidate_id} via contrastive probe.",
+                confidence_score=0.95,
+            ),
+            was_refined=was_refined,
+            syntax_valid=True,
+            latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
         )
 
     def get_metrics(self) -> AdversarialMetrics:

@@ -26,6 +26,8 @@ from src.application.security_guardian_agent import SecurityGuardianAgent
 from src.application.test_and_sql_agents import SqlDataAgent, TestWriterAgent
 from src.application.semantic_prompt_cache import SemanticPromptCache
 from src.application.hybrid_search_rrf import HybridSearchRRFEngine
+from src.application.experience_reflector import ExperienceReflector
+from src.adapters.outbound.sqlite_experience_library_adapter import SqliteExperienceLibraryAdapter
 from src.domain.paths import get_singularity_path
 
 MODEL_MAP = {
@@ -125,6 +127,22 @@ TOOLS = [
                 "code": {"type": "string", "description": "Source code"},
                 "task_instruction": {"type": "string", "description": "Expected behavior"},
                 "language": {"type": "string", "description": "Language", "default": "python"}
+            },
+            "required": ["code", "task_instruction"]
+        }
+    },
+    {
+        "name": "local_contrastive_refine",
+        "description": "Propose-Probe-Compose contrastive refinement with Experience Library (Tier 0).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "code": {"type": "string", "description": "Source code"},
+                "task_instruction": {"type": "string", "description": "Expected behavior"},
+                "domain": {"type": "string", "description": "Domain tag", "default": "python"},
+                "language": {"type": "string", "description": "Language", "default": "python"},
+                "k": {"type": "integer", "description": "Candidate probes (1-2)", "default": 2},
+                "record_experience": {"type": "boolean", "description": "Store learned lesson", "default": True}
             },
             "required": ["code", "task_instruction"]
         }
@@ -234,7 +252,11 @@ class McpServer:
         self.drafter = SpeculativeDrafter(self.llm, self.parser, self.fs)
         self.retriever = SemanticRetriever(self.parser, self.llm, self.cache, self.fs)
         self.pipeline = UnifiedExecutionPipeline(self.llm, self.parser, self.fs, drafter=self.drafter)
-        self.reflector = AdversarialReflector(self.llm, self.parser)
+        self.experience_library = SqliteExperienceLibraryAdapter()
+        self.reflector = AdversarialReflector(
+            self.llm, self.parser, experience_library=self.experience_library
+        )
+        self.experience_reflector = ExperienceReflector(self.llm, self.experience_library)
         self.skeletonizer = CodeSkeletonizer(self.parser)
         self.router = HybridRoutingEngine()
         self.governor = DynamicAgentGovernor(vram_budget_cap_gb=8.5)
@@ -388,6 +410,49 @@ class McpServer:
                     "was_refined": res.was_refined,
                     "syntax_valid": res.syntax_valid,
                     "latency_ms": res.latency_ms,
+                    "critique": {
+                        "has_flaws": res.critique.has_flaws,
+                        "flaw_category": res.critique.flaw_category,
+                        "critique_details": res.critique.critique_details,
+                    },
+                    "final_code": res.final_code,
+                }
+                return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}]}}
+
+            if name == "local_contrastive_refine":
+                code = args.get("code", "")
+                task_instruction = args.get("task_instruction", "")
+                domain = args.get("domain", "python")
+                language = args.get("language", "python")
+                k = int(args.get("k", 2))
+                res = self.reflector.contrastive_probe_and_compose(
+                    task_instruction=task_instruction,
+                    initial_code=code,
+                    domain=domain,
+                    language=language,
+                    k=k,
+                )
+                self._record_local_usage(
+                    model=self.reflector.builder_model,
+                    tokens=max(1, (len(code) + len(res.final_code)) // 4),
+                    was_success=res.syntax_valid,
+                )
+                recorded_cue = ""
+                if args.get("record_experience", True) and res.was_refined and res.syntax_valid:
+                    entry = self.experience_reflector.reflect_and_record(
+                        domain=domain,
+                        task_instruction=task_instruction,
+                        initial_code=code,
+                        final_code=res.final_code,
+                        evidence=res.critique.critique_details,
+                    )
+                    if entry is not None:
+                        recorded_cue = entry.cue
+                payload = {
+                    "was_refined": res.was_refined,
+                    "syntax_valid": res.syntax_valid,
+                    "latency_ms": res.latency_ms,
+                    "recorded_cue": recorded_cue,
                     "critique": {
                         "has_flaws": res.critique.has_flaws,
                         "flaw_category": res.critique.flaw_category,

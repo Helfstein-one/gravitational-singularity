@@ -380,6 +380,42 @@ class InferenceOptimizationMetrics:
     active_vram_gb: float = 0.0
 
 
+@dataclass(frozen=True)
+class ExperienceEntry:
+    """Structured (cue, lesson, evidence) triple learned from a resolved task."""
+    domain: str
+    cue: str
+    lesson: str
+    evidence: str
+    content_sha256: str = ""
+    created_at_epoch: float = 0.0
+
+    def __post_init__(self):
+        if not self.domain.strip() or not self.cue.strip() or not self.lesson.strip():
+            raise ValueError("ExperienceEntry requires non-empty domain, cue, and lesson")
+
+
+@dataclass(frozen=True)
+class HarnessSurfaceSpec:
+    """Editable surface contract for agent harness files (adapted from Harness2 SurfaceSpec)."""
+    always_on_paths: tuple[str, ...] = ("AGENTS.md",)
+    always_on_max_tokens: int = 1500
+    editable_prefixes: tuple[str, ...] = ("skills/", "scripts/", "AGENTS.md")
+    require_surgical_patch: bool = True
+
+
+@dataclass(frozen=True)
+class ContrastiveProbeResult:
+    """Deterministic probe outcome for a single candidate patch."""
+    candidate_id: str
+    code: str
+    syntax_valid: bool
+    smt_passed: bool
+    violations: tuple[str, ...] = ()
+    latency_ms: float = 0.0
+
+
+
 
 
 

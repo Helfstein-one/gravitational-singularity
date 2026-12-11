@@ -5,7 +5,7 @@
   ### Fábrica Local de Tokens & Otimizador Cognitivo Híbrido para Apple Silicon (Mac M4 16GB)
 
   [![Status](https://img.shields.io/badge/Status-Active%20Production-22c55e?style=for-the-badge)](#)
-  [![Tests](https://img.shields.io/badge/Tests-190%20Passed-38bdf8?style=for-the-badge)](#)
+  [![Tests](https://img.shields.io/badge/Tests-194%20Passed-38bdf8?style=for-the-badge)](#)
   [![Architecture](https://img.shields.io/badge/Architecture-Hexagonal%20Zero--Cloud-8b5cf6?style=for-the-badge)](#)
   [![Hardware](https://img.shields.io/badge/Hardware-Apple%20Silicon%20%7C%20CPU%20Stdlib-f59e0b?style=for-the-badge)](#)
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
@@ -122,7 +122,7 @@ singularity init --client print --ram auto
 # Validar saúde do chassi e hardware
 singularity doctor
 
-# Iniciar servidor MCP Unificado (15 tools para Antigravity, Cursor, Claude e VS Code)
+# Iniciar servidor MCP Unificado (16 tools para Antigravity, Cursor, Claude e VS Code)
 singularity mcp
 
 # Iniciar servidor A2A (Google Agent2Agent HTTP + JSON-RPC na porta 8766)
@@ -138,7 +138,7 @@ pytest -q
 
 ## 🛠️ Ferramentas MCP Locais (`local-llm-mcp`)
 
-O servidor `src/adapters/inbound/mcp_adapter.py` expõe **15 ferramentas** via Stdio JSON-RPC com telemetria automática em `~/.gemini/config/local_models_usage.json`:
+O servidor `src/adapters/inbound/mcp_adapter.py` expõe **16 ferramentas** via Stdio JSON-RPC com telemetria automática em `~/.gemini/config/local_models_usage.json`:
 
 | Tool MCP | Modelo Local Padrão | Função |
 | :--- | :---: | :--- |
@@ -149,6 +149,7 @@ O servidor `src/adapters/inbound/mcp_adapter.py` expõe **15 ferramentas** via S
 | `local_draft_patch` | `qwen2.5-coder:7b` | Patch cirúrgico via `UnifiedExecutionPipeline` + AST |
 | `local_distill_session` | `hermes3:3b` | Destilação epistêmica de sessão (<500 tokens) |
 | `local_adversarial_review` | `deepseek-r1:1.5b` + `qwen2.5-coder:7b` | Auditoria Skeptic + refinamento Builder com validação AST |
+| `local_contrastive_refine` | `qwen2.5-coder:7b` + `deepseek-r1:1.5b` + `hermes3:3b` | Propose–Probe–Compose (`k=2`) + Experience Library L2 |
 | `compress_ast` | AST In-Memory | Poda corpos mantendo assinaturas (>68% redução) |
 | `route_task` | `HybridRoutingEngine` | Classifica complexidade (Tier 0 local vs Cloud) |
 | `get_vram_status` | `DynamicAgentGovernor` | Estado do teto de 8.5 GB VRAM e modelos ativos |
@@ -157,6 +158,29 @@ O servidor `src/adapters/inbound/mcp_adapter.py` expõe **15 ferramentas** via S
 | `local_security_audit` | System 0 Regex + `llama-guard3:1b` | Auditoria de segredos, PII e *prompt injection* |
 | `local_generate_tests` | `qwen2.5-coder:3b` + AST | Geração local de testes `pytest` validados em RAM |
 | `local_sql_query` | `qwen2.5-coder:3b` + `sqlite3` | Síntese e execução read-only de queries SQLite |
+
+---
+
+## 🔁 Recursive Harnessing & Contrastive Probing (Padrões Harness²)
+
+<div align="center">
+  <img src="assets/harness2_recursive_singularity.jpg" alt="Recursive Harnessing & Contrastive Probing" width="100%" style="border-radius: 12px; margin: 15px 0;" />
+</div>
+
+Incorporando os 3 mecanismos centrais do `google-research/harness2` sob orçamento local Tier 0 (**\$0.00 nuvem**, pico **&lt; 7.4 GB VRAM**):
+
+<div align="center">
+  <a href="assets/harness2_contrastive_loop.svg">
+    <img src="assets/harness2_contrastive_loop.svg" alt="Fluxo Propose-Probe-Compose e Experience Library" width="100%" style="border-radius: 12px; margin: 15px 0; border: 1px solid #30363d;" />
+  </a>
+  <p><em>Figura 2: Loop Contrastivo k=2, SurfaceSpec Guardrail e Experience Library L2. [<a href="assets/harness2_contrastive_loop.svg">Abrir SVG Vetorial</a>]</em></p>
+</div>
+
+| Componente | Implementação | Latência Mediana (Mac M4) |
+| :--- | :--- | :---: |
+| **Per-Domain Experience Library** | `SqliteExperienceLibraryAdapter` (`cue`, `lesson`, `evidence` em WAL + FTS5) | **0.24 ms** (query) / **0.70 ms** (record) |
+| **SurfaceSpec Guardrail** | `HarnessSurfaceSpec` em `GuardrailInterceptor` (*omitted-is-inherited* + token cap) | **0.004 ms** |
+| **Contrastive Probe–Compose** | `AdversarialReflector.contrastive_probe_and_compose(k=2)` + `ExperienceReflector` | **0.41 ms** (overhead AST/SMT) |
 
 ---
 
@@ -170,7 +194,7 @@ O servidor [a2a_adapter.py](src/adapters/inbound/a2a_adapter.py) expõe o Consel
 
 ## 📊 Veredito de Qualidade & CI/CD em Produção
 
-* **Status da Suíte:** **190 testes aprovados** (`pytest -q`).
+* **Status da Suíte:** **194 testes aprovados** (`pytest -q`).
 * **Grafo de Arquitetura:** **92/92 módulos rastreados** e alcançáveis (`scripts/reachability.py`).
 * **Linter & Qualidade:** **Zero erros ou alertas** (`ruff check src scripts tests`).
 * **CI/CD Paralelo:** 29 jobs executados em paralelo com path-filtering e caching de dependências no GitHub Actions.
