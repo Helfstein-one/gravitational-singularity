@@ -1,5 +1,7 @@
 # Empirical Benchmarks & Real-World Telemetry
 
+> ⬅️ [Produtização](productization_and_holistic_guide.md) | 🗺️ [Índice da Jornada](README.md) | ➡️ [Limites da Plataforma](platform_limits.md)
+
 This document records **measured, empirical benchmarks** captured directly from local **Apple Silicon M4 (16 GB)** hardware and automated test runs.
 
 ## 1. Local Model Inference Speeds (Apple Silicon M4, Ollama API)
@@ -27,12 +29,15 @@ Measured via `scripts/benchmark_live_ollama.py` on local hardware:
 | **Deterministic TIR Math** | `SafeMathAstEvaluator` + `deepseek-r1:1.5b` | **0% arithmetic hallucination** (`<1 ms` pure AST) | $0.00 |
 | **Local Security Guard** | Regex + `llama-guard3:1b` | Verified `safe` / secret interception | $0.00 |
 | **Terminal Output Slicing** | `scripts/test-slicer` & RTK | **>90%** (<80 tokens retained) | Suppresses build/test logs |
+| **Per-Domain Experience Library** | `SqliteExperienceLibraryAdapter` (WAL + FTS5) | **0.236 ms** query / **0.700 ms** record (median) | Reuses domain lessons locally ($0.00) |
+| **SurfaceSpec Harness Guardrail** | `HarnessSurfaceSpec` in `GuardrailInterceptor` | **0.004 ms** median check | Blocks full-file harness rewrites |
+| **Contrastive Probe–Compose (`k=2`)** | `AdversarialReflector.contrastive_probe_and_compose` | **0.411 ms** median AST/SMT probe overhead | Eliminates cloud rollouts ($0.00) |
 
 ---
 
 ## 3. Test Suite, Protocols & Architecture Integrity
 
-- **Total Automated Unit, Integration & E2E Tests**: **190 tests** passing (`pytest -q`).
-- **Architecture Reachability**: **92/92 modules reachable**, 0 isolated modules (`scripts/reachability.py`).
-- **Protocols**: **15 MCP tools** (`src/adapters/inbound/mcp_adapter.py`) + **9 A2A skills** (`src/adapters/inbound/a2a_adapter.py`).
+- **Total Automated Unit, Integration & E2E Tests**: **194 tests** passing (`pytest -q`).
+- **Architecture Reachability**: **All modules reachable**, 0 isolated modules (`scripts/reachability.py`).
+- **Protocols**: **16 MCP tools** (`src/adapters/inbound/mcp_adapter.py`) + **9 A2A skills** (`src/adapters/inbound/a2a_adapter.py`).
 - **Hardware Limits**: See [`docs/platform_limits.md`](platform_limits.md) for M4 16 GB VRAM cap (8.5 GB) and runtime constraints.

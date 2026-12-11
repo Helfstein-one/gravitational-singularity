@@ -36,6 +36,9 @@ flowchart LR
 
 | Artefato | Conteúdo |
 | :--- | :--- |
+| [**`assets/singularity_hero_v2.jpg`**](../assets/singularity_hero_v2.jpg) | Capa principal do projeto (fluxo de entrada bruto → feixe AST e nós de memória). |
+| [**`assets/neural_council_v2.jpg`**](../assets/neural_council_v2.jpg) | Ilustração do Conselho Neural (5 agentes ao redor da árvore Merkle + Experience Library). |
+| [**`assets/solution_architecture.svg`**](../assets/solution_architecture.svg) | Arquitetura Hexagonal End-to-End (16 Tools MCP, A2A, PreToolUse `SurfaceSpec`, SQLite WAL/FTS5). |
 | [**`assets/call_journey_pipeline.svg`**](../assets/call_journey_pipeline.svg) | Jornada de uma chamada em 5 estágios com Experience Library e Propose–Probe–Compose (`k=2`). |
 | [**`assets/cognitive_pipeline_sequence.svg`**](../assets/cognitive_pipeline_sequence.svg) | Diagrama de sequência do Conselho Neural com Probe AST/SMT e `SurfaceSpec`. |
 | [**`assets/harness2_contrastive_loop.svg`**](../assets/harness2_contrastive_loop.svg) | Fluxo detalhado do loop contrastivo Tier 0 + Experience Reflector (`hermes3:3b`). |

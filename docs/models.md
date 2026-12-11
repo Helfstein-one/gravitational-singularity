@@ -1,5 +1,7 @@
 # 🧠 Matriz dos 9 Modelos Locais Otimizados no Apple Silicon M4
 
+> ⬅️ [Conselho Neural](vision_quest.md) | 🗺️ [Índice da Jornada](README.md) | ➡️ [Produtização](productization_and_holistic_guide.md)
+
 Como transformamos um **MacBook M4 de 16 GB de RAM** em uma estação agêntica autônoma respeitando o **teto de 8.5 GB VRAM** sem swap de disco e com **15 Gi livres em SSD**.
 
 ---

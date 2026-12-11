@@ -1,5 +1,7 @@
 # 🌌 Conceitos Fundamentais & As 5 Analogias Práticas
 
+> ⬅️ [Quickstart & CLI](quickstart_and_cli.md) | 🗺️ [Índice da Jornada](README.md) | ➡️ [Padrões Híbridos](architecture_patterns.md)
+
 Este documento reúne a base conceitual, metafórica e intuitiva que fundamenta a arquitetura do **Event Horizon / Gravitational Singularity**.
 
 ---

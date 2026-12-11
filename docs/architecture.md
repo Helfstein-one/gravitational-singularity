@@ -1,5 +1,7 @@
 # 🏛️ Arquitetura Hexagonal & Engenharia do Sistema
 
+> ⬅️ [Padrões Híbridos](architecture_patterns.md) | 🗺️ [Índice da Jornada](README.md) | ➡️ [Estrutura do Código](codebase_structure.md)
+
 O núcleo de engenharia do Gravitational Singularity opera estritamente sob **Arquitetura Hexagonal (Ports & Adapters)** com **Zero Dependências Externas** (utilizando exclusivamente a biblioteca padrão do Python 3.10+: `typing.Protocol`, `dataclasses`, `abc`, `ast`, `urllib`, `json`), garantindo inicialização a frio em **<0.26ms** sem overhead de `pip` ou ambientes virtuais pesados.
 
 ---

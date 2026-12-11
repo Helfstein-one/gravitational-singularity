@@ -1,5 +1,7 @@
 # 🌌 Guia de Produtização, Arquitetura Holística & Governança de Agentes
 
+> ⬅️ [Modelos M4](models.md) | 🗺️ [Índice da Jornada](README.md) | ➡️ [Benchmarks](benchmarks.md)
+
 > **Da Pesquisa à Produção:** Roadmap técnico para transformar o *Gravitational Singularity* em um produto de mercado de código aberto, portátil, resiliente e eficiente para Apple Silicon e ambientes híbridos.
 
 ---

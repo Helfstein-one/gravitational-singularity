@@ -1,5 +1,7 @@
 # 🏛️ Padrões de Arquitetura Híbrida & Otimização Cognitiva (Event Horizon)
 
+> ⬅️ [Conceitos](concepts.md) | 🗺️ [Índice da Jornada](README.md) | ➡️ [Arquitetura Hexagonal](architecture.md)
+
 > **Documentação de Engenharia de Software & Padrões de Mercado**  
 > *Referência técnica para operação híbrida Local-First (Apple Silicon M4 16GB) + Cloud SaaS (Gemini 2.0).*
 

@@ -1,5 +1,7 @@
 # 🚀 Guia de Início Rápido, Instalação & CLI
 
+> ⬅️ [Índice da Jornada](README.md) | 🗺️ [Nível 0: Onboarding](README.md) | ➡️ [Nível 1: Conceitos](concepts.md)
+
 > **Como Replicar e Executar:** Instruções para colocar o *Gravitational Singularity* em execução no seu ambiente de trabalho (macOS Apple Silicon ou Linux).
 
 ---
@@ -45,6 +47,7 @@ singularity doctor
 | :--- | :--- | :--- |
 | `singularity doctor` | Diagnóstico completo de saúde, hardware e modelos | `singularity doctor --no-network` |
 | `singularity info` | Metadados do sistema operacional e VRAM em JSON | `singularity info --json` |
-| `singularity mcp` | Inicia o Servidor MCP universal sobre Stdio | `singularity mcp` |
+| `singularity mcp` | Inicia o Servidor MCP universal sobre Stdio (16 tools) | `singularity mcp` |
+| `singularity a2a` | Inicia o Servidor Google Agent2Agent HTTP (`:8766`) | `singularity a2a --port 8766` |
 | `ast-search` | Extração de esqueletos AST e compressão de contexto | `ast-search --help` |
-| `pytest` | Execução dos 170 testes unitários e de integração | `pytest -v` |
+| `pytest` | Execução dos 194 testes unitários e de integração | `pytest -v` |

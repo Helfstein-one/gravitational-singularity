@@ -1,244 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 920" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="100%" height="100%">
   <defs>
-    <!-- Gradients -->
-    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a0d12"/>
-      <stop offset="100%" stop-color="#111620"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
     </linearGradient>
-    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#161b22"/>
-      <stop offset="100%" stop-color="#1c2128"/>
-    </linearGradient>
-    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="inGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="appGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
       <stop offset="100%" stop-color="#6366f1"/>
     </linearGradient>
-    <linearGradient id="accentGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="outGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#22c55e"/>
       <stop offset="100%" stop-color="#10b981"/>
     </linearGradient>
-    <linearGradient id="accentPurple" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <linearGradient id="accentAmber" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#ef4444"/>
-    </linearGradient>
-
-    <!-- Markers -->
-    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8b949e"/>
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#22c55e"/>
-    </marker>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8"/>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
     </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="1440" height="920" rx="16" fill="url(#canvasBg)" stroke="#30363d" stroke-width="1.5"/>
+  <rect width="1100" height="580" rx="14" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
 
-  <!-- Title & Metadata Header -->
-  <g transform="translate(48, 44)">
-    <rect width="220" height="26" rx="6" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.3"/>
-    <text x="110" y="17" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">HEXAGONAL ARCHITECTURE E2E</text>
-    <text x="0" y="54" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800">
-      Antigravity Supercharged: Gravitational Singularity
-    </text>
-    <text x="0" y="78" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">
-      Fluxo Híbrido de Alta Contenção: Tier 0 Local (Apple Silicon M4 16GB) + Cloud SaaS Estratégico (Gemini 2.0 Pro)
-    </text>
-  </g>
+  <text x="36" y="38" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700">
+    🏛️ Arquitetura Hexagonal End-to-End — Gravitational Singularity + Harness²
+  </text>
+  <text x="36" y="58" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
+    Ports &amp; Adapters estritos: 16 Tools MCP · A2A · PreToolUse SurfaceSpec · Propose–Probe–Compose (k=2) · SQLite WAL/FTS5
+  </text>
 
-  <!-- Legend Badges -->
-  <g transform="translate(980, 48)">
-    <rect width="412" height="42" rx="8" fill="#161b22" stroke="#30363d"/>
-    <circle cx="20" cy="21" r="6" fill="#22c55e"/>
-    <text x="34" y="25" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">Tier 0 ($0.00 Nuvem)</text>
-    <circle cx="160" cy="21" r="6" fill="#6366f1"/>
-    <text x="174" y="25" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">Cloud Gemini Pro/Flash</text>
-    <circle cx="310" cy="21" r="6" fill="#f59e0b"/>
-    <text x="324" y="25" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">In-Memory RAM</text>
-  </g>
+  <!-- Column 1: Inbound Adapters -->
+  <rect x="36" y="88" width="290" height="456" rx="12" fill="#161b22" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="36" y="88" width="290" height="32" rx="12" fill="url(#inGrad)"/>
+  <text x="181" y="109" text-anchor="middle" fill="#0d1117" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">INBOUND ADAPTERS (Bordas)</text>
 
-  <!-- ========================================================================= -->
-  <!-- CAMADA 1: CLIENTES & SERVIDOR UNIVERSAL MCP                               -->
-  <!-- ========================================================================= -->
-  <g transform="translate(48, 140)">
-    <rect width="1344" height="110" rx="12" fill="url(#cardGrad)" stroke="#30363d"/>
-    <text x="24" y="30" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">
-      CAMADA 1 · CLIENTES AGÊNTICOS &amp; SERVIDOR UNIVERSAL MCP (STDIO / SSE)
-    </text>
+  <rect x="54" y="138" width="254" height="86" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="68" y="160" fill="#38bdf8" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">MCP Server (mcp_adapter.py)</text>
+  <text x="68" y="179" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• 16 Tools Stdio JSON-RPC</text>
+  <text x="68" y="196" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• local_draft_patch &amp; local_contrastive_refine</text>
+  <text x="68" y="213" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="10">Antigravity · Cursor · Claude · VS Code</text>
 
-    <!-- IDE Box 1: Antigravity IDE -->
-    <rect x="24" y="46" width="230" height="48" rx="8" fill="#21262d" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="40" y="70" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">Antigravity IDE</text>
-    <text x="40" y="84" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">DeepMind Agentic Environment</text>
+  <rect x="54" y="238" width="254" height="86" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="68" y="260" fill="#38bdf8" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">PreToolUse Hook (hook_adapter.py)</text>
+  <text x="68" y="279" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• AST + SMT In-Memory (&lt;0.26 ms)</text>
+  <text x="68" y="296" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• SurfaceSpec Guardrail (0.004 ms)</text>
+  <text x="68" y="313" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="10">Bloqueia reescrita integral de harness</text>
 
-    <!-- IDE Box 2: Cursor / VS Code -->
-    <rect x="270" y="46" width="210" height="48" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="286" y="70" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">Cursor / VS Code</text>
-    <text x="286" y="84" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">Continue.dev / Cline Plugin</text>
+  <rect x="54" y="338" width="254" height="86" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="68" y="360" fill="#38bdf8" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">A2A Server (a2a_adapter.py)</text>
+  <text x="68" y="379" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• Google Agent2Agent HTTP (:8766)</text>
+  <text x="68" y="396" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• /.well-known/agent.json (9 skills)</text>
+  <text x="68" y="413" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="10">tasks/send · tasks/get · tasks/cancel</text>
 
-    <!-- IDE Box 3: Claude Desktop -->
-    <rect x="496" y="46" width="200" height="48" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="512" y="70" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">Claude Desktop</text>
-    <text x="512" y="84" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">Anthropic Model Protocol</text>
+  <rect x="54" y="438" width="254" height="88" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="68" y="460" fill="#38bdf8" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">CLI &amp; Telemetry Dashboard</text>
+  <text x="68" y="479" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• singularity init / doctor / mcp / a2a</text>
+  <text x="68" y="496" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• SSE Shared Memory Ring Buffer</text>
+  <text x="68" y="513" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="10">ast-search · test-slicer · rtk</text>
 
-    <!-- Bridge: Universal MCP Server -->
-    <rect x="730" y="46" width="360" height="48" rx="8" fill="#21262d" stroke="#22c55e" stroke-width="1.5"/>
-    <text x="746" y="68" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">UniversalMCPServer (singularity mcp)</text>
-    <text x="746" y="84" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">Stdio JSON-RPC v2 • Tools: compress_ast, repo_map, route_task</text>
+  <!-- Arrows In -> App -->
+  <line x1="326" y1="180" x2="386" y2="180" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="326" y1="280" x2="386" y2="280" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="326" y1="380" x2="386" y2="380" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arr)"/>
 
-    <!-- Telemetry Box -->
-    <rect x="1110" y="46" width="210" height="48" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="1126" y="68" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">OpenTelemetry</text>
-    <text x="1126" y="84" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">ResourceSpans &amp; Token Metrics</text>
-  </g>
+  <!-- Column 2: Application & Domain Core -->
+  <rect x="390" y="88" width="320" height="456" rx="12" fill="#161b22" stroke="#8b5cf6" stroke-width="1.5"/>
+  <rect x="390" y="88" width="320" height="32" rx="12" fill="url(#appGrad)"/>
+  <text x="550" y="109" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">DOMAIN &amp; APPLICATION CORE</text>
 
-  <!-- Flow Arrow from Camada 1 to Camada 2 -->
-  <line x1="720" y1="250" x2="720" y2="280" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="408" y="138" width="284" height="86" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="422" y="160" fill="#c084fc" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Roteamento &amp; Poda Cognitiva</text>
+  <text x="422" y="179" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• HybridRoutingEngine &amp; CognitiveArbiter</text>
+  <text x="422" y="196" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• CodeSkeletonizer &amp; AstMerkleEngine</text>
+  <text x="422" y="213" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="10">Compressão AST &gt;68% a 92% · RepoMap PageRank</text>
 
-  <!-- ========================================================================= -->
-  <!-- CAMADA 2: ROTEADOR HÍBRIDO & ESTIMADOR COGNITIVO                          -->
-  <!-- ========================================================================= -->
-  <g transform="translate(48, 282)">
-    <rect width="1344" height="130" rx="12" fill="url(#cardGrad)" stroke="#30363d"/>
-    <text x="24" y="28" fill="#a855f7" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">
-      CAMADA 2 · ROTEAMENTO DINÂMICO &amp; ESTIMADOR DE ECONOMIA (FRUGALGPT PATTERN)
-    </text>
+  <rect x="408" y="238" width="284" height="110" rx="8" fill="#0d1117" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="422" y="260" fill="#c084fc" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Conselho &amp; Contrastive Loop (Harness²)</text>
+  <text x="422" y="279" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• AdversarialReflector (k=2 Propose-Probe)</text>
+  <text x="422" y="296" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• ExperienceReflector (cue, lesson, evidence)</text>
+  <text x="422" y="313" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• GuardrailInterceptor + SmtGate</text>
+  <text x="422" y="333" fill="#4ade80" font-family="-apple-system, sans-serif" font-size="10">0.41 ms probe overhead · $0.00 Cloud</text>
 
-    <!-- Deterministic Bypass -->
-    <rect x="24" y="44" width="310" height="68" rx="8" fill="#21262d" stroke="#22c55e"/>
-    <text x="40" y="68" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">Sistema 0: Bypass Determinístico</text>
-    <text x="40" y="85" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">AST NodeTransformer &amp; Regex em RAM</text>
-    <text x="40" y="100" fill="#22c55e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">&lt;2ms Latência • 0 tokens consumidos</text>
+  <rect x="408" y="362" width="284" height="82" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="422" y="384" fill="#c084fc" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Governança VRAM &amp; Especialistas</text>
+  <text x="422" y="403" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• DynamicAgentGovernor (Teto 8.5 GB M4)</text>
+  <text x="422" y="420" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• Ste100 · MathTIR · SecurityGuardian · SQL</text>
 
-    <!-- Hybrid Routing Engine -->
-    <rect x="350" y="44" width="370" height="68" rx="8" fill="#21262d" stroke="#38bdf8"/>
-    <text x="366" y="68" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">HybridRoutingEngine (Entropia &amp; McCabe)</text>
-    <text x="366" y="85" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Avalia complexidade ciclomática e linhas de contexto</text>
-    <text x="366" y="100" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Confiança &gt;= 0.85 ➔ Tier 0 Local | &lt; 0.85 ➔ Cloud Escalation</text>
+  <rect x="408" y="458" width="284" height="68" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="422" y="480" fill="#fbbf24" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Domain Value Objects (Imutáveis)</text>
+  <text x="422" y="499" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">ExperienceEntry · HarnessSurfaceSpec ·</text>
+  <text x="422" y="514" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">ContrastiveProbeResult · DiffPatch</text>
 
-    <!-- Token Savings Estimator -->
-    <rect x="736" y="44" width="300" height="68" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="752" y="68" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">TokenSavingsEstimator</text>
-    <text x="752" y="85" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Aferição de redução em tempo real</text>
-    <text x="752" y="100" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">88.5% economia global (~$26.55/dev/mês)</text>
+  <!-- Arrows App -> Out -->
+  <line x1="710" y1="180" x2="770" y2="180" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="710" y1="290" x2="770" y2="290" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="710" y1="400" x2="770" y2="400" stroke="#8b949e" stroke-width="1.8" marker-end="url(#arr)"/>
 
-    <!-- Cloud Tier Selector -->
-    <rect x="1052" y="44" width="268" height="68" rx="8" fill="#21262d" stroke="#6366f1"/>
-    <text x="1068" y="68" fill="#818cf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">Multi-Tier Gemini API</text>
-    <text x="1068" y="85" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• Flash-Lite ($0.075/1M) • Flash ($0.10)</text>
-    <text x="1068" y="100" fill="#a855f7" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">• Pro ($1.50) restrito a planos macro</text>
-  </g>
+  <!-- Column 3: Outbound Adapters -->
+  <rect x="774" y="88" width="290" height="456" rx="12" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="774" y="88" width="290" height="32" rx="12" fill="url(#outGrad)"/>
+  <text x="919" y="109" text-anchor="middle" fill="#0d1117" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">OUTBOUND ADAPTERS (Infra)</text>
 
-  <!-- Flow Arrows from Camada 2 to Camada 3 -->
-  <line x1="535" y1="412" x2="535" y2="442" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="792" y="138" width="254" height="106" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="806" y="160" fill="#4ade80" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Inferência Local &amp; Cloud</text>
+  <text x="806" y="179" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• OllamaClientAdapter (Metal GPU)</text>
+  <text x="806" y="196" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• MlxClientAdapter / Grammar BNF</text>
+  <text x="806" y="213" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• GeminiClientAdapter (Tier 1–3)</text>
+  <text x="806" y="232" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="10">Tríade fixa 5.7 GB + sob demanda 3m</text>
 
-  <!-- ========================================================================= -->
-  <!-- CAMADA 3: FÁBRICA LOCAL DE TOKENS & GOVERNADOR VRAM (APPLE SILICON M4)    -->
-  <!-- ========================================================================= -->
-  <g transform="translate(48, 444)">
-    <rect width="1344" height="190" rx="12" fill="url(#cardGrad)" stroke="#22c55e" stroke-width="1.5"/>
-    <text x="24" y="28" fill="#22c55e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">
-      CAMADA 3 · FÁBRICA LOCAL TIER 0 &amp; DYNAMIC AGENT GOVERNOR (APPLE SILICON M4 · 16 GB RAM)
-    </text>
+  <rect x="792" y="258" width="254" height="110" rx="8" fill="#0d1117" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="806" y="280" fill="#fbbf24" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Memória L1 / L2 SQLite WAL</text>
+  <text x="806" y="299" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• SqliteEpistemicCacheAdapter</text>
+  <text x="806" y="316" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• SqliteExperienceLibraryAdapter (FTS5)</text>
+  <text x="806" y="333" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• SqliteKnowledgeGraphAdapter</text>
+  <text x="806" y="352" fill="#fbbf24" font-family="-apple-system, sans-serif" font-size="10">0.24 ms query · L3 Git Commit Index</text>
 
-    <!-- Governor Box -->
-    <rect x="24" y="44" width="280" height="130" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="40" y="70" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">DynamicAgentGovernor</text>
-    <text x="40" y="90" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• Teto Estrito VRAM: <tspan fill="#f87171" font-weight="700">8.5 GB</tspan></text>
-    <text x="40" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• VRAM Ativa Atual: <tspan fill="#4ade80" font-weight="700">4.74 GB</tspan></text>
-    <text x="40" y="126" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• Folga RAM macOS: <tspan fill="#38bdf8" font-weight="700">&gt;11 GB</tspan></text>
-    <text x="40" y="148" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Time-slicing neural sem swap no SSD</text>
-
-    <!-- Model 1: Qwen 7B (Builder) -->
-    <rect x="320" y="44" width="230" height="130" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="336" y="68" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">qwen2.5-coder:7b</text>
-    <text x="336" y="85" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Builder / Code Synthesis</text>
-    <text x="336" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">VRAM: 4.43 GB (Q4_K_M)</text>
-    <text x="336" y="126" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Velocidade: <tspan fill="#4ade80" font-weight="700">20.13 tok/s</tspan></text>
-    <text x="336" y="148" fill="#a855f7" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600">Decodificação BNF canônica</text>
-
-    <!-- Model 2: DeepSeek R1 1.5B (Skeptic) -->
-    <rect x="566" y="44" width="230" height="130" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="582" y="68" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">deepseek-r1:1.5b</text>
-    <text x="582" y="85" fill="#a855f7" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Auditor Cético / Red-Team</text>
-    <text x="582" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">VRAM: 0.91 GB</text>
-    <text x="582" y="126" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Velocidade: <tspan fill="#4ade80" font-weight="700">78.05 tok/s</tspan></text>
-    <text x="582" y="148" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600">TTFT ultrarrápido: 49.16 ms</text>
-
-    <!-- Model 3: Phi-4 Mini 3.8B (Logic Specialist) -->
-    <rect x="812" y="44" width="250" height="130" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="828" y="68" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">phi4-mini:3.8b / qwen:3b</text>
-    <text x="828" y="85" fill="#f59e0b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Raciocínio Lógico &amp; Algoritmos</text>
-    <text x="828" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">VRAM: 1.88 - 2.50 GB</text>
-    <text x="828" y="126" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Velocidade: <tspan fill="#4ade80" font-weight="700">41.78 tok/s</tspan></text>
-    <text x="828" y="148" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">Verificação formal e invariantes</text>
-
-    <!-- Model 4: Nomic Embed & Hermes -->
-    <rect x="1078" y="44" width="242" height="130" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="1094" y="68" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">nomic-embed &amp; hermes3</text>
-    <text x="1094" y="85" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">RAG Vetorial &amp; Destilador BDI</text>
-    <text x="1094" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">VRAM Embed: 0.31 GB (768-dim)</text>
-    <text x="1094" y="126" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">VRAM Hermes: 2.00 GB (Destilação)</text>
-    <text x="1094" y="148" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600">Apple Accelerate cblas_ddot</text>
-  </g>
-
-  <!-- Flow Arrows from Camada 3 to Camada 4 -->
-  <line x1="720" y1="634" x2="720" y2="664" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowGreen)"/>
-
-  <!-- ========================================================================= -->
-  <!-- CAMADA 4 & 5: REDUÇÃO DE CONTEXTO, GUARDRAIL RAM & PERSISTÊNCIA           -->
-  <!-- ========================================================================= -->
-  <g transform="translate(48, 666)">
-    <rect width="1344" height="200" rx="12" fill="url(#cardGrad)" stroke="#30363d"/>
-    <text x="24" y="28" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">
-      CAMADA 4 &amp; 5 · PODA DE CONTEXTO, GUARDRAIL IN-MEMORY (&lt;0.26MS) &amp; PERSISTÊNCIA SEGURA
-    </text>
-
-    <!-- Box 1: CodeSkeletonizer (ast-search) -->
-    <rect x="24" y="44" width="250" height="136" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="40" y="70" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">CodeSkeletonizer (ast-search)</text>
-    <text x="40" y="90" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Poda de corpos imperativos</text>
-    <text x="40" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Preserva contratos, tipos e interfaces</text>
-    <text x="40" y="132" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">68.4% redução de tokens</text>
-    <text x="40" y="152" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">Python stdlib AST &amp; Multi-lang</text>
-
-    <!-- Box 2: AstMerkleEngine & RepoMap -->
-    <rect x="290" y="44" width="280" height="136" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="306" y="70" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">Merkle Engine &amp; Repo-Map</text>
-    <text x="306" y="90" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• SHA-256 criptográfico por nó</text>
-    <text x="306" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• Personalized PageRank (50x ativo)</text>
-    <text x="306" y="132" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">92.1% redução no diff de código</text>
-    <text x="306" y="152" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">Repo-Map compacto &lt;800 tokens</text>
-
-    <!-- Box 3: Hybrid Search RRF -->
-    <rect x="586" y="44" width="240" height="136" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="602" y="70" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">Busca Híbrida RRF</text>
-    <text x="602" y="90" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• Vetorial: Accelerate BLAS</text>
-    <text x="602" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• Léxica: SQLite FTS5</text>
-    <text x="602" y="132" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">Reciprocal Rank Fusion (k=60)</text>
-    <text x="602" y="152" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">Conceitual + Identificador Exato</text>
-
-    <!-- Box 4: Guardrail In-Memory -->
-    <rect x="842" y="44" width="240" height="136" rx="8" fill="#21262d" stroke="#22c55e" stroke-width="1.2"/>
-    <text x="858" y="70" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">GuardrailInterceptor</text>
-    <text x="858" y="90" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• hook_pre_tool.py em RAM</text>
-    <text x="858" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• Validação de sintaxe in-memory</text>
-    <text x="858" y="132" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">Latência: &lt;0.26 ms</text>
-    <text x="858" y="152" fill="#f87171" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600">Fail-closed: bloqueia corrupção</text>
-
-    <!-- Box 5: Disco / SSD & Git -->
-    <rect x="1098" y="44" width="222" height="136" rx="8" fill="#21262d" stroke="#30363d"/>
-    <text x="1114" y="70" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">Persistência Limpa</text>
-    <text x="1114" y="90" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• replace_file_content (Ponytail)</text>
-    <text x="1114" y="108" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">• Sem regravação integral</text>
-    <text x="1114" y="132" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">SQLite WAL &amp; Git Index</text>
-    <text x="1114" y="152" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10">Zero ruído no histórico</text>
-  </g>
+  <rect x="792" y="382" width="254" height="144" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="806" y="404" fill="#4ade80" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">AST, Metal &amp; Observabilidade</text>
+  <text x="806" y="423" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• MultiLanguageAstAdapter</text>
+  <text x="806" y="440" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• MetalComputeAdapter / Accelerate</text>
+  <text x="806" y="457" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• PromptCacheAdapter (mmap .promptex)</text>
+  <text x="806" y="474" fill="#c9d1d9" font-family="-apple-system, sans-serif" font-size="11">• OpenTelemetryExporter &amp; SharedMem</text>
+  <text x="806" y="494" fill="#8b949e" font-family="-apple-system, sans-serif" font-size="10">100% Python Stdlib + Metal/Apple</text>
 </svg>

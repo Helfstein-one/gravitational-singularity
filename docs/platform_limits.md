@@ -1,5 +1,7 @@
 # ⚠️ Relatório Técnico: Limites da Plataforma (Mac M4 16 GB)
 
+> ⬅️ [Benchmarks](benchmarks.md) | 🗺️ [Índice da Jornada](README.md) | ➡️ [Recursive Harnessing](architecture.md#7-recursive-harnessing--contrastive-probing-padrões-harness)
+
 Este documento registra os **limites físicos, arquiteturais e operacionais medidos** do **Gravitational Singularity** em um **Apple Silicon M4 (16 GB de memória unificada, 228 GB SSD)**.
 
 ---

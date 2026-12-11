@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/singularity_gravity_well.jpg" alt="Antigravity Spacetime Singularity Gravity Well" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
+  <img src="assets/singularity_hero_v2.jpg" alt="Gravitational Singularity — Otimizador Cognitivo Híbrido & Recursive Harnessing" width="100%" style="border-radius: 12px; margin-bottom: 20px;" />
 
   # Antigravity Supercharged: Gravitational Singularity
   ### Fábrica Local de Tokens & Otimizador Cognitivo Híbrido para Apple Silicon (Mac M4 16GB)
@@ -88,13 +88,17 @@ Em máquinas com 16 GB de RAM, o sistema operacional e aplicativos ocupam 6-8 GB
 
 ## 👥 O Conselho Neural: Papéis Assimétricos
 
+<div align="center">
+  <img src="assets/neural_council_v2.jpg" alt="O Conselho Neural — 5 Papéis Assimétricos" width="100%" style="border-radius: 12px; margin: 15px 0;" />
+</div>
+
 | Agente / Papel | Modelo Local / Nuvem | Função Estrutural no Chassi Neural | Custo Cloud |
 | :--- | :---: | :--- | :---: |
-| **1. O Orquestrador (Mente)** | `Gemini 2.0 / 2.5 Pro` | Decomposição macro e invariantes de sistema (Tier 3) | Base ($1.50/M) |
-| **2. O Construtor (Builder)** | `qwen2.5-coder:7b` | Síntese cirúrgica de código sob gramática BNF | **$0.00** |
-| **3. O Auditor (Skeptic)** | `deepseek-r1:1.5b` | Red-team adversarial pré-disco a ~78 tok/s | **$0.00** |
-| **4. O Explorador (Scout)** | `nomic-embed-text` | RAG vetorial e busca híbrida RRF em RAM | **$0.00** |
-| **5. O Escriba (Distiller)** | `hermes3:3b` | Destilação BDI de histórico para <500 tokens | **$0.00** |
+| **1. O Orquestrador (Mente)** | `Gemini 2.0 / 2.5 Pro` | Decomposição macro e invariantes de sistema (Tier 3) | Base (\$1.50/M) |
+| **2. O Construtor (Builder)** | `qwen2.5-coder:7b` | Síntese cirúrgica + Propose `k=2` sob gramática BNF | **\$0.00** |
+| **3. O Auditor (Skeptic)** | `deepseek-r1:1.5b` | Red-team adversarial + seleção contrastiva a ~73 tok/s | **\$0.00** |
+| **4. O Explorador (Scout)** | `nomic-embed-text` | RAG vetorial e busca híbrida RRF em RAM | **\$0.00** |
+| **5. O Escriba (Distiller / Reflector)** | `hermes3:3b` | Destilação BDI + Experience Library `(cue, lesson, evidence)` | **\$0.00** |
 
 ---
 
