@@ -24,10 +24,10 @@
 
   <!-- Title & Description -->
   <text x="40" y="38" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700">
-    ⚡ Pipeline Cognitivo Deliberativo do Conselho Neural (6 Fases E2E)
+    ⚡ Pipeline Cognitivo Deliberativo &amp; Contrastivo do Conselho Neural (Harness²)
   </text>
   <text x="40" y="58" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">
-    Da intenção em linguagem natural à validação in-memory (&lt;0.26ms) e escrita segura no disco
+    Experience Library L2 + Propose k=2 + Probe AST/SMT + SurfaceSpec Guardrail (&lt;0.26ms) + Gravação Limpa
   </text>
 
   <!-- Lifelines (Vertical Dashed Lines) -->
@@ -104,7 +104,7 @@
 
   <!-- Self-Loop: Builder Drafting -->
   <path d="M 580 270 Q 615 285 580 300" stroke="#22c55e" stroke-width="1.8" fill="none" marker-end="url(#mArrowGreen)"/>
-  <text x="618" y="288" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600">Patch Cirúrgico Ponytail</text>
+  <text x="618" y="288" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600">Propose k=2 + Experience L2</text>
 
   <!-- Step 5: Builder -> Skeptic -->
   <line x1="580" y1="325" x2="735" y2="325" stroke="#a855f7" stroke-width="1.8" marker-end="url(#mArrowPurple)"/>
@@ -113,7 +113,7 @@
 
   <!-- Self-Loop: Skeptic Auditor Loop -->
   <path d="M 740 345 Q 775 360 740 375" stroke="#a855f7" stroke-width="1.8" fill="none" marker-end="url(#mArrowPurple)"/>
-  <text x="778" y="363" fill="#c084fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600">CoT: Null-safety &amp; Tipos</text>
+  <text x="778" y="363" fill="#c084fc" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600">Probe AST/SMT + Compose</text>
 
   <!-- Step 6: Skeptic -> Guardrail -->
   <line x1="740" y1="400" x2="885" y2="400" stroke="#22c55e" stroke-width="1.8" marker-end="url(#mArrowGreen)"/>
@@ -122,8 +122,8 @@
 
   <!-- In-Memory Box around Guardrail -->
   <rect x="855" y="420" width="190" height="90" rx="8" fill="#161b22" stroke="#22c55e" stroke-width="1.2"/>
-  <text x="865" y="438" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700">Validação In-Memory (&lt;0.26ms)</text>
+  <text x="865" y="438" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700">AST + SMT + SurfaceSpec (&lt;0.26ms)</text>
   <line x1="890" y1="465" x2="1005" y2="465" stroke="#22c55e" stroke-width="1.8" marker-end="url(#mArrowGreen)"/>
-  <text x="948" y="460" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" text-anchor="middle">[Se Válido] Gravação Limpa</text>
-  <text x="865" y="495" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9">• Bloqueio fail-closed se erro sintático</text>
+  <text x="948" y="460" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" text-anchor="middle">[Válido] SSD + Lesson L2</text>
+  <text x="865" y="495" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9">• Bloqueio fail-closed &amp; omitted-is-inherited</text>
 </svg>

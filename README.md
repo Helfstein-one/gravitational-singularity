@@ -23,12 +23,12 @@
   <img src="assets/call_journey_pipeline.svg" alt="Pipeline Visual de 5 Estágios" width="100%" style="margin: 15px 0;" />
 </div>
 
-A arquitetura opera em 5 estágios progressivos:
+A arquitetura opera em 5 estágios progressivos com aprendizado contínuo (**Harness²**):
 1. **Entrada Bruta:** Interceptação da tarefa e contexto (~50k tokens).
-2. **Roteador Híbrido & Poda AST:** Classificação determinística (Sistema 0) e compressão via AST Skeletonizer e Repo-Map (**&gt;68% de corte**).
-3. **Execução Híbrida Estratificada:** Rascunho no **Qwen 7B** e auditoria no **DeepSeek R1** locais (**$0.00**), escalando ao Gemini apenas decisões arquiteturais.
-4. **Guardrail In-Memory:** Validação de sintaxe e contratos em RAM (**&lt;0.26ms** de latência, fail-closed).
-5. **Persistência Limpa:** Aplicação cirúrgica de diff no SSD com commit sem ruídos.
+2. **Roteador Híbrido, AST & Experience L2:** Classificação determinística (Sistema 0), lookup `(cue, lesson)` em SQLite FTS5 (**0.24 ms**) e poda AST/Repo-Map (**&gt;68% de corte**).
+3. **Execução Híbrida & Propose–Probe–Compose (`k=2`):** Rascunho contrastivo no **Qwen 7B** e auditoria/seleção no **DeepSeek R1** locais (**\$0.00**), escalando ao Gemini apenas decisões arquiteturais.
+4. **Guardrail In-Memory & SurfaceSpec:** Validação AST + SMT em RAM (**&lt;0.26 ms**) e contrato *omitted-is-inherited* em arquivos de harness (**0.004 ms**, fail-closed).
+5. **Persistência Limpa & Experience Reflector:** Aplicação cirúrgica de diff no SSD, destilação de lição via `hermes3:3b` e commit sem ruídos.
 
 ---
 
@@ -44,24 +44,25 @@ A arquitetura opera em 5 estágios progressivos:
 
 ---
 
-## 📚 Trilha Gradativa do Conhecimento (Documentação Especializada)
+## 📚 Jornada do Conhecimento (Trilha em 8 Níveis)
 
-Para uma curva de aprendizado suave e modularizada, a documentação está organizada por níveis de profundidade:
+Para uma curva de aprendizado progressiva, a documentação está organizada como uma jornada contínua — comece pelo [**Índice Central da Jornada (`docs/README.md`)**](docs/README.md):
 
 ```
-Nível 1 (Conceitos) ──> Nível 2 (Patterns) ──> Nível 3 (Arquitetura) ──> Nível 4 (Conselho) ──> Nível 5 (Produto) ──> Nível 6 (Benchmarks)
+Nível 0 (Setup) ──> Nível 1 (Conceitos) ──> Nível 2 (Patterns) ──> Nível 3 (Hexagonal) ──> Nível 4 (Conselho) ──> Nível 5 (Produto) ──> Nível 6 (Benchmarks) ──> Nível 7 (Harness²)
 ```
 
 | Nível | Guia Especializado | Foco Técnico |
 | :--- | :--- | :--- |
+| ⚪ **Nível 0** | 🚀 [**Índice da Jornada**](docs/README.md) · [**Quickstart & CLI**](docs/quickstart_and_cli.md) | Setup em 1 comando, CLI `singularity`, MCP e A2A |
 | 🟢 **Nível 1** | 💡 [**Conceitos & Análise de Custos**](docs/concepts.md) | As 5 analogias, estudo de caso de Genebra e eliminação de desperdício |
 | 🟡 **Nível 2** | 🧩 [**Padrões de Arquitetura Híbrida**](docs/architecture_patterns.md) | RouteLLM, FrugalGPT, Speculative Decoding e BNF Grammar |
 | 🟠 **Nível 3** | 🏛️ [**Arquitetura Hexagonal & SOLID**](docs/architecture.md) | Ports & Adapters, contratos estritos e fluxo E2E de execução |
-| 📁 **Nível 3.5** | 🏗️ [**Estrutura do Código & Módulos**](docs/codebase_structure.md) | Mapeamento completo dos 84 módulos e árvore de diretórios |
-| 🟣 **Nível 4** | 👥 [**Protocolo Vision Quest**](docs/vision_quest.md) | Mente sintética, dinâmica adversarial e Conselho de Agentes |
+| 📁 **Nível 3.5** | 🏗️ [**Estrutura do Código**](docs/codebase_structure.md) · [**Abstrações**](docs/abstractions.md) | Mapeamento de módulos, árvore de diretórios e catálogo de abstrações |
+| 🟣 **Nível 4** | 👥 [**Protocolo Vision Quest**](docs/vision_quest.md) · [**Modelos M4**](docs/models.md) | Mente sintética, dinâmica adversarial e Conselho de Agentes |
 | 🔵 **Nível 5** | 📦 [**Produtização & Governança**](docs/productization_and_holistic_guide.md) | Benchmark (Aider/Continue), Teto 8.5GB VRAM no M4 e OpenTelemetry |
-| 📊 **Nível 6** | 📈 [**Resultados & Benchmarks Reais**](docs/benchmarks.md) | 186 testes (100% PASS), redução AST 82.2%, STE-100 46.0% e latências |
-| ⚠️ **Limites** | 🛡️ [**Relatório de Limites da Plataforma**](docs/platform_limits.md) | Teto 8.5 GB VRAM no M4, 14 Gi SSD, limites de runtime e A2A |
+| 📊 **Nível 6** | 📈 [**Resultados & Benchmarks**](docs/benchmarks.md) · [**Limites**](docs/platform_limits.md) | 194 testes, redução AST 82.2%, latências e limites de RAM/SSD |
+| 🔁 **Nível 7** | 🧠 [**Recursive Harnessing (Harness²)**](docs/architecture.md#7-recursive-harnessing--contrastive-probing-padrões-harness) | Experience Library L2 (`cue, lesson, evidence`), `SurfaceSpec` e Propose–Probe–Compose (`k=2`) |
 | ⚙️ **Anatomia** | 🔬 [**Anatomia da Centrífuga de Tokens**](docs/anatomy/singularity_centrifuge.html) | Visualização interativa e mapeamento mecânico laboratorial |
 
 ---
